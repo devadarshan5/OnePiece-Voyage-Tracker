@@ -1,0 +1,236 @@
+# Français. Mêmes clés que data/lang/en.yml.
+# {nom} = un blanc que le site remplit (à laisser tel quel), <b>..</b> = gras, _one/_other = singulier/pluriel.
+# Les espaces insécables avant « : ; ? ! % » et dans les guillemets sont ajoutées automatiquement à la construction.
+code: fr
+
+ui:
+  # ---- sur chaque page
+  brand_a: "One Piece"
+  brand_b: "Guide de visionnage"
+  title_home: "One Piece – Guide de visionnage"
+  title_saga: "{name} | One Piece – Guide de visionnage"
+  meta_home: "L'ordre de visionnage de One Piece pour une première fois : chaque bloc d'épisodes, film, spécial et histoire de couverture, avec une page par saga."
+  meta_saga: "Saga {name} (épisodes {range}) : quoi regarder et dans quel ordre."
+  nav_label: "Menu du guide"
+  nav_chart: "Carte"
+  nav_warnings: "Alertes"
+  nav_language: "Langue"
+  lang_menu_title: "Choisir une langue"
+  sound_off: "Son : désactivé"
+  sound_on: "Son : activé"
+  footer: "Guide de fan non officiel. Les histoires de couverture sont liées, pas hébergées. One Piece © Eiichiro Oda / Shueisha, Toei Animation. Les illustrations de ce site sont originales et dessinées en code."
+  drawer_close: "Fermer le menu"
+  drawer_intro_chart: "Naviguez où vous voulez. Les îles que vous n'avez pas encore atteintes restent dans la brume, pour ne rien dévoiler."
+  drawer_intro_warnings: "Certains openings montrent des événements qui ne se sont pas encore produits. Passez l'opening sur ces épisodes. Chaque alerte apparaît aussi à l'endroit où elle s'applique."
+  drawer_opening: "Opening {opening}"
+  drawer_opening_v: "Opening {opening} (v{version})"
+  drawer_skip_safe: "<b>Passez-le sur les épisodes {from}–{to}.</b> Vous pouvez le regarder de nouveau sans risque à partir de l'épisode {next}."
+  drawer_jump: "Aller à ces épisodes →"
+
+  # ---- mots et plages
+  present: "en cours"
+  episodes_range: "Épisodes {range}"
+  episode_label_one: "Épisode {range}"
+  episode_label_other: "Épisodes {range}"
+  steps_count: "{done} / {total} étapes"
+  total_steps: "{done} / {total} étapes ({pct} %)"
+  level_minor: "mineur"
+  level_moderate: "modéré"
+  level_major: "majeur"
+
+  # ---- page d'accueil
+  home_eyebrow: "Pour une première découverte"
+  home_lede: "L'ordre dans lequel tout regarder : chaque bloc d'épisodes, film, spécial et histoire de couverture, avec ce qu'il faut passer et quand y revenir."
+  cta_start: "Commencer le voyage"
+  cta_continue: "Poursuivre le voyage"
+  cta_done: "Vous êtes à jour"
+  cta_chart: "Voir la carte"
+  continue_begins: "Commence par : {label}."
+  continue_next: "Prochaine étape : {label} · {saga}"
+  continue_done: "Toutes les étapes du guide sont cochées."
+  where_title: "Où en suis-je ?"
+  where_label: "Dernier épisode que vous avez vu"
+  where_placeholder: "p. ex. 520"
+  where_button: "Trouver ma place"
+  where_type: "Saisissez un numéro d'épisode, par exemple 520."
+  where_unknown: "L'épisode {n} n'est pas encore dans le guide."
+  where_final: "Vous êtes dans la dernière ligne droite : <b>{label}</b>. Vous êtes à jour avec le guide."
+  where_last: "L'épisode {n} est le dernier de <b>{label}</b> ({saga})."
+  where_inside: "Vous êtes dans <b>{label}</b> ({saga}). Continuez jusqu'à l'épisode <b>{to}</b>."
+  where_optional: "L'épisode {n} est l'épisode optionnel hors continuité de la saga {saga}."
+  where_skipped: "L'épisode {n} est à passer lors d'un premier visionnage. Vous le retrouverez à <b>{later}</b>."
+  where_later_fallback: "une étape ultérieure"
+  where_then: "<b>Ensuite :</b>"
+  where_warn: "Passez l'opening {opening} sur les épisodes {range}."
+  where_go: "M'y emmener"
+  where_mark: "Marquer tout ce qui précède comme vu"
+  where_marked: "C'est fait. Votre progression est enregistrée dans ce navigateur."
+  how_1_title: "Suivez la carte"
+  how_1_text: "Chaque île est une saga avec sa propre page. Suivez la route vers le bas ; le petit navire indique votre prochaine étape."
+  how_2_title: "Cochez au fil de l'eau"
+  how_2_text: "Cochez chaque étape. Votre progression est enregistrée uniquement dans ce navigateur, rien n'est envoyé nulle part."
+  how_3_title: "Évitez les spoilers"
+  how_3_text: "Les alertes se trouvent à l'endroit où elles s'appliquent, et le bouton Alertes liste tous les openings à passer."
+  chart_title: "La Grande Carte"
+  chart_intro: "Les îles que vous n'avez pas encore atteintes restent dans la brume, pour que leurs noms ne gâchent rien."
+  chart_reveal: "Révéler toute la carte"
+  chart_hide: "Recacher les îles inexplorées"
+  chart_reset: "Réinitialiser la progression"
+  chart_reset_confirm: "Effacer toute la progression enregistrée dans ce navigateur ?"
+  saga_n_of: "Saga {n} sur {total}"
+  fog_name: "Eaux inexplorées"
+  fog_range: "Inexploré"
+  fog_toast: "Eaux inexplorées. Continuez à regarder pour y arriver, ou utilisez « Révéler toute la carte »."
+
+  # ---- pages de saga
+  crumbs_chart: "La Grande Carte"
+  pill_movies_one: "{n} film"
+  pill_movies_other: "{n} films"
+  pill_specials_one: "{n} spécial ou court-métrage"
+  pill_specials_other: "{n} spéciaux et courts-métrages"
+  pill_covers_one: "{n} histoire de couverture"
+  pill_covers_other: "{n} histoires de couverture"
+  jump_next: "Aller à ma place"
+  jump_done: "Tout est coché dans cette saga."
+  warnbox_title: "Alertes spoiler sur cette page"
+  warnbox_item: "Opening {opening} · passer les épisodes {range}"
+  warnbox_item_v: "Opening {opening} (v{version}) · passer les épisodes {range}"
+  filters_title: "Afficher"
+  chip_eps: "Épisodes"
+  chip_movie: "Films"
+  chip_spec: "Spéciaux et courts-métrages"
+  chip_cover: "Histoires de couverture"
+  chip_extra: "Crossovers et romans"
+  chip_optional: "Éléments optionnels"
+  chip_hide_done: "Masquer les vus"
+  chip_spoilers: "Afficher les notes de spoiler"
+  nav_other: "Autres sagas"
+  nav_prev: "Saga précédente"
+  nav_next: "Saga suivante"
+  spoiler_show: "Afficher la note de spoiler"
+  spoiler_hide: "Masquer la note de spoiler"
+
+  # ---- cartes d'étape
+  type_ova: "OVA"
+  type_movie: "Film"
+  type_special: "Spécial TV"
+  type_short: "Court-métrage"
+  type_cover_story: "Histoire de couverture"
+  type_light_novel: "Light novel"
+  type_crossover: "Crossover"
+  type_rewatch: "À revoir"
+  type_episodes: "Épisode"
+  tag_episodes: "Épisodes"
+  tag_skip: "À passer pour l'instant"
+  tag_optional: "Optionnel"
+  tag_part: "Partie {n}"
+  tag_spoiler: "Spoiler : {level}"
+  watched_through: "Vu jusqu'à {n}"
+  caught_up: "À jour"
+  verb_watched: "Vu"
+  verb_read: "Lu"
+  count_episodes_one: "{n} épisode"
+  count_episodes_other: "{n} épisodes"
+  pick_up: "Vous les retrouvez à : {link_html}"
+  pays_off: "Rattrape : {links_html}"
+  alt_line: "Alternative : {where_html}. {note}"
+  alt_after: "après l'épisode {n}"
+  open_cover: "Ouvrir l'histoire de couverture ↗"
+  cover_title: "Histoire de couverture : {name}"
+  group_steps_one: "{n} étape"
+  group_steps_other: "{n} étapes"
+  warn_flag: "Alerte spoiler"
+  warn_line: "<b>Passez l'opening {opening}</b> sur les épisodes {range}."
+  warn_line_v: "<b>Passez l'opening {opening} (version {version})</b> sur les épisodes {range}."
+  warn_all: "Toutes les alertes"
+
+groups:
+  out-of-continuity-break:
+    title: "Pause hors continuité"
+    note: "Spéciaux, films récapitulatifs et les épisodes que vous avez passés plus tôt."
+
+steps:
+  skip-291-292:
+    title: "Passez les épisodes 291 et 292"
+    notes: "Des histoires de réalité alternative, hors continuité. Vous les regarderez plus tard, pendant la pause hors continuité."
+  skip-303:
+    title: "Passez l'épisode 303"
+  ep-336:
+    title: "Épisode 336 (optionnel)"
+    notes: "Hors continuité, mais un épisode isolé amusant, avec une toute petite référence dans un épisode normal. Il n'est pas placé en plein milieu d'un arc, vous pouvez donc le regarder ici sans risque."
+  skip-406-407:
+    title: "Passez les épisodes 406 et 407"
+  skip-426-429:
+    title: "Passez les épisodes 426 à 429"
+    notes: "Ils préparent un film. Un meilleur point de pause arrive bientôt."
+  rewatch-426-429:
+    title: "Regardez les épisodes 426 à 429"
+    notes: "Revenez en arrière et regardez les épisodes que vous avez passés. Ils préparent le film. Voyez-les comme un flash-back de Luffy, un bon moment pour ce genre de retour en arrière."
+  rewatch-oocs:
+    title: "Regardez les épisodes 291, 292, 303, 406 et 407"
+  skip-895-896:
+    title: "Passez les épisodes 895 et 896"
+  skip-907:
+    title: "Passez l'épisode 907"
+  rewatch-895-896:
+    title: "Regardez les épisodes 895 et 896"
+    notes: "Un bon endroit pour regarder les épisodes que vous venez de passer."
+  rewatch-907:
+    title: "Regardez l'épisode 907"
+    notes: "Un bon point de pause. Vous pourriez le faire juste après Stampede, mais il est placé ici pour que vous ne quittiez pas trop longtemps l'histoire principale."
+  skip-1029-1030:
+    title: "Passez les épisodes 1029 et 1030 (et le spécial après le 1030)"
+  rewatch-1029-1030:
+    title: "Regardez les épisodes 1029 et 1030"
+    notes: "Ce sont les épisodes de mise en place du film Red."
+  ova-monsters:
+    notes: "Inspiré d'un one-shot que Oda a écrit avant One Piece. Lié à l'histoire. Devrait être disponible sur Netflix."
+  toriko-1:
+    title: "Crossover Toriko 1 : Toriko épisode 1 et One Piece épisode 492"
+    notes: "Crossover entre les deux séries. Cet épisode de One Piece est généralement absent des sites de streaming officiels."
+  toriko-2:
+    title: "Crossover Toriko 2 : Toriko épisode 51 et One Piece épisode 542"
+  toriko-3:
+    title: "Crossover Toriko 3 : Toriko épisode 99 et One Piece épisode 590"
+    notes: "C'est aussi un crossover avec Dragon Ball."
+  short-sw-ep0:
+    notes: "Ce court-métrage et les suivants vous font sortir un moment de l'histoire, mais c'est le meilleur endroit pour une première fois, à cause des références."
+    spoiler_note: "La première minute montre la fin de Strong World, passez-la."
+  special-4:
+    notes: "Un bon moment pour faire une pause. Ce spécial prépare les épisodes hors continuité."
+  special-12:
+    notes: "Une relecture de East Blue."
+    spoiler_note: "Il y a un spoiler pendant le générique."
+  movie-8:
+    notes: "Une relecture d'Alabasta."
+  special-13:
+    notes: "Une relecture de Skypiea."
+  movie-9:
+    notes: "Une relecture de Drum Island, comme si l'histoire s'était déroulée avec d'autres membres d'équipage."
+  special-8:
+    spoiler_note: "Un petit spoiler que vous avez peut-être déjà deviné grâce aux indices de l'histoire, et un bien plus gros dans le générique. Pour une première fois : ne regardez pas le générique."
+    alt_note: "Si vous préférez ne pas le regarder ici."
+  special-5:
+    notes: "Une relecture d'Arlong Park."
+  special-7:
+    notes: "Une relecture de l'histoire du Merry. Les marque-pages de l'épisode mènent directement au court-métrage suivant, regardez-les au moins."
+  novel-ace:
+    title: "One Piece : Ace's Story, light novels tomes 1 et 2"
+    notes: "Deux romans qui suivent les débuts du voyage d'Ace. À lire maintenant, car ils ne contiennent aucun spoiler. Cela prend du temps, vous pouvez donc les passer si vous voulez."
+  special-11:
+    notes: "Ce spécial, le court-métrage suivant et le film sont impossibles à placer dans l'histoire. C'est le meilleur endroit, celui prévu."
+  movie-14:
+    notes: "Comme pour Gold : impossible à placer dans l'histoire, mais c'est un bon endroit à cause de son lien avec les épisodes 895 et 896."
+  special-shanks:
+    notes: "Certains sites le placent entre les épisodes 1030 et 1031."
+  cs-germa-1:
+    notes: "Découpée en deux parties exprès. La lire d'un coup gâche des choses, car certains éléments n'interviennent que plus tard dans l'anime. La partie 2 n'est pas encore sûre pour les spectateurs de l'anime."
+  present:
+    notes: "Vous êtes à jour avec le guide. Continuez avec la série principale."
+
+openings:
+  "3": "Gros spoiler pour une première découverte."
+  "6": "Montre des moments majeurs à venir, dont certains ont lieu après que l'opening a déjà changé."
+  "17": "Un spoiler de taille correcte."
+  "22": "Contient quelque chose que certains considèrent comme un spoiler. À passer par prudence."
+  "23v2": "La deuxième version de l'opening 23 contient un spoiler."

@@ -1,0 +1,28 @@
+/* =======================================================================
+   20. LANGUAGE MENU - the globe button in the top bar
+   The menu is a <details> element: it opens and closes by itself, no script needed.
+   ======================================================================= */
+.lang { position: relative; }
+.lang > summary { list-style: none; }
+.lang > summary::-webkit-details-marker { display: none; }
+.lang[open] > summary { border-color: rgba(244, 200, 96, .6); color: var(--brass-hi); }
+.lang-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; min-width: 190px; padding: 6px; list-style: none;
+  background: linear-gradient(180deg, #0e2740, #081826); border: 1px solid rgba(244, 200, 96, .3); border-radius: 10px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .5);
+}
+.lang-menu a {
+  display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 8px 12px; border-radius: 6px;
+  color: var(--parch); text-decoration: none; font-size: 18px;
+}
+.lang-menu a:hover { background: rgba(244, 200, 96, .1); color: var(--brass-hi); }
+.lang-menu a[aria-current="true"] { color: var(--brass-hi); }
+.lang-menu a[aria-current="true"]::after { content: '✓'; font-size: 15px; }
+
+/* =======================================================================
+   21. SCRIPTS WITH JOINED LETTERS (Tamil)
+   Wide letter-spacing pulls joined letters apart, and these scripts need a little more line height.
+   ======================================================================= */
+html[lang="ta"] body { line-height: 1.7; }
+html[lang="ta"] * { letter-spacing: normal !important; text-transform: none !important; }
+html[lang="ta"] h1, html[lang="ta"] h2, html[lang="ta"] h3 { line-height: 1.3; }

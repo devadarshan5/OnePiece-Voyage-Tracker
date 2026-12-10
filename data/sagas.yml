@@ -1,0 +1,107 @@
+# One page per saga. Edit the episode ranges here if you want a different split.
+#
+# Rules (npm run validate checks them):
+#   - the first saga starts at episode 1
+#   - each saga starts the episode after the previous one ends (no gaps, no overlaps)
+#   - the last saga ends at "present"
+#
+# Source for the ranges: a fan wiki's saga grouping. The Egghead start (1087) follows
+# your own list ("Watch 1087 - present"). Change `from` / `to` any time and rebuild.
+#
+# Fields
+#   id        short slug, also the page file name (east-blue -> east-blue.html)
+#   name      shown on the chart and the page
+#   from/to   first / last episode of the saga
+#   motif     the little emblem: waves | sun | cloud | bridge | moon | anchor | bubble | flower | cake | gate | egg | tree
+#   palette   colours of the page art (sky top/bottom, sea top/bottom, glow)
+#   night     true = stars + moon      bubbles: true = rising bubbles
+
+- id: east-blue
+  name: East Blue
+  from: 1
+  to: 61
+  motif: waves
+  palette: { skyTop: "#1b4b73", skyBottom: "#f3b073", seaTop: "#1d6a92", seaBottom: "#0a2a42", glow: "#ffd98a" }
+
+- id: alabasta
+  name: Alabasta
+  from: 62
+  to: 135
+  motif: sun
+  palette: { skyTop: "#b5502a", skyBottom: "#f7d58a", seaTop: "#c58a3a", seaBottom: "#5c3a17", glow: "#fff1b8" }
+
+- id: skypiea
+  name: Skypiea
+  from: 136
+  to: 206
+  motif: cloud
+  palette: { skyTop: "#2f6fc0", skyBottom: "#fdf2d4", seaTop: "#d7ebf8", seaBottom: "#7fb0dd", glow: "#ffffff" }
+
+- id: water-7
+  name: Water 7
+  from: 207
+  to: 325
+  motif: bridge
+  palette: { skyTop: "#14617a", skyBottom: "#a6e6dc", seaTop: "#1b8aa6", seaBottom: "#0b3b52", glow: "#e6fff8" }
+
+- id: thriller-bark
+  name: Thriller Bark
+  from: 326
+  to: 384
+  motif: moon
+  night: true
+  palette: { skyTop: "#120c26", skyBottom: "#4a2f66", seaTop: "#2a1f4a", seaBottom: "#07040f", glow: "#d9d2ff" }
+
+- id: summit-war
+  name: Summit War
+  from: 385
+  to: 516
+  motif: anchor
+  palette: { skyTop: "#2a1618", skyBottom: "#b2432f", seaTop: "#6a2228", seaBottom: "#1c0a0d", glow: "#ffb08a" }
+
+- id: fish-man-island
+  name: Fish-Man Island
+  from: 517
+  to: 574
+  motif: bubble
+  bubbles: true
+  palette: { skyTop: "#0b3a6b", skyBottom: "#2fb5c9", seaTop: "#0f8fb3", seaBottom: "#042a45", glow: "#a8f0ff" }
+
+- id: dressrosa
+  name: Dressrosa
+  from: 575
+  to: 746
+  motif: flower
+  palette: { skyTop: "#6a1b4d", skyBottom: "#ff8f6b", seaTop: "#a23b63", seaBottom: "#3a0f27", glow: "#ffd1a8" }
+
+- id: whole-cake-island
+  name: Whole Cake Island
+  from: 747
+  to: 889
+  motif: cake
+  palette: { skyTop: "#d96a9c", skyBottom: "#ffe1a8", seaTop: "#e86a92", seaBottom: "#6e2a4b", glow: "#fff4d6" }
+
+- id: wano
+  name: Wano Country
+  from: 890
+  to: 1086
+  motif: gate
+  night: true
+  palette: { skyTop: "#1c2a5a", skyBottom: "#f4b7c4", seaTop: "#2d3f7a", seaBottom: "#0d1535", glow: "#ffe3ea" }
+
+- id: egghead
+  name: Egghead
+  from: 1087
+  to: 1155
+  motif: egg
+  night: true
+  palette: { skyTop: "#031d2e", skyBottom: "#19b8b0", seaTop: "#0b6b7a", seaBottom: "#021822", glow: "#9bfff1" }
+
+# The newest saga ends at "present". When the next saga starts: give this one a real `to`
+# number and add the new saga below it.
+- id: elbaph
+  name: Elbaph
+  from: 1156
+  to: present
+  motif: tree
+  palette: { skyTop: "#14352a", skyBottom: "#f0c46c", seaTop: "#2f7a55", seaBottom: "#0b261c", glow: "#fff1a8" }

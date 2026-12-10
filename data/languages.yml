@@ -1,0 +1,16 @@
+# The languages of the site, in the order they appear in the language menu.
+# English is the source language: its texts live in order.yml / openings.yml / sagas.yml
+# (the guide itself) and in data/lang/en.yml (the buttons and labels).
+#
+# To add a language: add a line here, then copy data/lang/en.yml to data/lang/<code>.yml and translate it.
+# Anything you leave out falls back to English, so a half-finished translation still works.
+#
+#   code      short code, also the folder name in dist/ (dist/nl/ ...). English has no folder.
+#   native    the language's own name, shown in the menu
+#   html      the language code browsers use (<html lang="...">)
+#   fonts     optional: an extra Google Font family for scripts the main fonts lack
+- { code: en,  native: "English",    html: en }
+- { code: nl,  native: "Nederlands", html: nl }
+- { code: fil, native: "Filipino",   html: fil }
+- { code: fr,  native: "Français",   html: fr }
+- { code: ta,  native: "தமிழ்",       html: ta, fonts: "Noto+Serif+Tamil:wght@400;600;700" }

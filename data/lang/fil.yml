@@ -1,0 +1,235 @@
+# Filipino. Parehong mga susi ng data/lang/en.yml.
+# {pangalan} = puwang na pinupunan ng site (huwag galawin), <b>..</b> = bold, _one/_other = isa / marami.
+code: fil
+
+ui:
+  # ---- sa bawat pahina
+  brand_a: "One Piece"
+  brand_b: "Gabay sa Panonood"
+  title_home: "One Piece Gabay sa Panonood"
+  title_saga: "{name} | One Piece Gabay sa Panonood"
+  meta_home: "Ang pagkakasunod-sunod ng panonood ng One Piece para sa mga unang beses na manonood: bawat bloke ng episode, pelikula, special at cover story, may isang pahina kada saga."
+  meta_saga: "{name} saga (mga episode {range}): ano ang papanoorin at sa anong pagkakasunod-sunod."
+  nav_label: "Menu ng gabay"
+  nav_chart: "Mapa"
+  nav_warnings: "Mga babala"
+  nav_language: "Wika"
+  lang_menu_title: "Pumili ng wika"
+  sound_off: "Tunog: naka-off"
+  sound_on: "Tunog: naka-on"
+  footer: "Hindi opisyal na gabay ng fan. Naka-link lang ang mga cover story, hindi naka-host dito. One Piece © Eiichiro Oda / Shueisha, Toei Animation. Orihinal at iginuhit sa code ang mga likhang-sining sa site na ito."
+  drawer_close: "Isara ang menu"
+  drawer_intro_chart: "Maglayag kahit saan. Nananatiling natatakpan ng hamog ang mga isla na hindi mo pa naaabot para walang ma-spoil."
+  drawer_intro_warnings: "May mga opening na nagpapakita ng mga bagay na hindi pa nangyayari. Laktawan ang opening sa mga episode na ito. Lumalabas din ang bawat babala mismo sa lugar na saklaw nito."
+  drawer_opening: "Opening {opening}"
+  drawer_opening_v: "Opening {opening} (v{version})"
+  drawer_skip_safe: "<b>Laktawan ito sa mga episode {from}–{to}.</b> Ligtas nang panoorin ulit simula sa episode {next}."
+  drawer_jump: "Pumunta sa mga episode na ito →"
+
+  # ---- mga salita at saklaw
+  present: "kasalukuyan"
+  episodes_range: "Mga episode {range}"
+  episode_label_one: "Episode {range}"
+  episode_label_other: "Mga episode {range}"
+  steps_count: "{done} / {total} hakbang"
+  total_steps: "{done} / {total} hakbang ({pct}%)"
+  level_minor: "maliit"
+  level_moderate: "katamtaman"
+  level_major: "malaki"
+
+  # ---- unang pahina
+  home_eyebrow: "Para sa mga unang beses na manonood"
+  home_lede: "Ang pagkakasunod-sunod ng panonood: bawat bloke ng episode, pelikula, special at cover story, kasama kung ano ang lalaktawan at kailan ito babalikan."
+  cta_start: "Simulan ang paglalakbay"
+  cta_continue: "Ituloy ang paglalakbay"
+  cta_done: "Abot ka na"
+  cta_chart: "Tingnan ang mapa"
+  continue_begins: "Nagsisimula sa: {label}."
+  continue_next: "Susunod: {label} · {saga}"
+  continue_done: "Naka-tsek na ang bawat hakbang sa gabay."
+  where_title: "Nasaan na ako?"
+  where_label: "Huling episode na napanood mo"
+  where_placeholder: "hal. 520"
+  where_button: "Hanapin ang puwesto ko"
+  where_type: "Maglagay ng numero ng episode, tulad ng 520."
+  where_unknown: "Wala pa sa gabay ang episode {n}."
+  where_final: "Nasa huling bahagi ka na: <b>{label}</b>. Abot ka na sa gabay."
+  where_last: "Ang episode {n} ang huli sa <b>{label}</b> ({saga})."
+  where_inside: "Nasa <b>{label}</b> ka ({saga}). Ituloy hanggang episode <b>{to}</b>."
+  where_optional: "Ang episode {n} ay ang opsyonal na episode na labas sa pangunahing kuwento sa {saga}."
+  where_skipped: "Nilalaktawan ang episode {n} sa unang panonood. Mapapanood mo ito sa <b>{later}</b>."
+  where_later_fallback: "isang susunod na hakbang"
+  where_then: "<b>Pagkatapos:</b>"
+  where_warn: "Laktawan ang opening {opening} sa mga episode {range}."
+  where_go: "Dalhin mo ako roon"
+  where_mark: "Markahan bilang napanood ang lahat bago nito"
+  where_marked: "Tapos na. Nai-save sa browser na ito ang progreso mo."
+  how_1_title: "Sundan ang mapa"
+  how_1_text: "Bawat isla ay isang saga na may sariling pahina. Sundan ang ruta pababa; ang maliit na barko ang nagtuturo ng susunod mong hakbang."
+  how_2_title: "Mag-tsek habang nanonood"
+  how_2_text: "I-tsek ang bawat hakbang. Sa browser na ito lang nase-save ang progreso mo, walang ipinapadala saanman."
+  how_3_title: "Iwasan ang mga spoiler"
+  how_3_text: "Nasa mismong lugar na saklaw nila ang mga babala, at inililista ng button na Mga babala ang bawat opening na dapat laktawan."
+  chart_title: "Ang Dakilang Mapa"
+  chart_intro: "Nananatiling natatakpan ng hamog ang mga isla na hindi mo pa naaabot, kaya walang ma-spoil ang mga pangalan."
+  chart_reveal: "Ipakita ang buong mapa"
+  chart_hide: "Itago ulit ang mga hindi pa natutuklasang isla"
+  chart_reset: "I-reset ang progreso"
+  chart_reset_confirm: "Burahin ang lahat ng naka-save na progreso sa browser na ito?"
+  saga_n_of: "Saga {n} sa {total}"
+  fog_name: "Hindi pa natutuklasang karagatan"
+  fog_range: "Hindi pa natutuklasan"
+  fog_toast: "Hindi pa natutuklasang karagatan. Ituloy ang panonood para marating ito, o gamitin ang “Ipakita ang buong mapa”."
+
+  # ---- mga pahina ng saga
+  crumbs_chart: "Ang Dakilang Mapa"
+  pill_movies_one: "{n} pelikula"
+  pill_movies_other: "{n} pelikula"
+  pill_specials_one: "{n} special o short"
+  pill_specials_other: "{n} special at short"
+  pill_covers_one: "{n} cover story"
+  pill_covers_other: "{n} cover story"
+  jump_next: "Pumunta sa puwesto ko"
+  jump_done: "Naka-tsek na ang lahat sa sagang ito."
+  warnbox_title: "Mga babala sa spoiler sa pahinang ito"
+  warnbox_item: "Opening {opening} · laktawan ang mga episode {range}"
+  warnbox_item_v: "Opening {opening} (v{version}) · laktawan ang mga episode {range}"
+  filters_title: "Ipakita"
+  chip_eps: "Mga episode"
+  chip_movie: "Mga pelikula"
+  chip_spec: "Mga special at short"
+  chip_cover: "Mga cover story"
+  chip_extra: "Mga crossover at nobela"
+  chip_optional: "Mga opsyonal"
+  chip_hide_done: "Itago ang napanood na"
+  chip_spoilers: "Ipakita ang mga tala ng spoiler"
+  nav_other: "Iba pang saga"
+  nav_prev: "Naunang saga"
+  nav_next: "Susunod na saga"
+  spoiler_show: "Ipakita ang tala ng spoiler"
+  spoiler_hide: "Itago ang tala ng spoiler"
+
+  # ---- mga kard ng hakbang
+  type_ova: "OVA"
+  type_movie: "Pelikula"
+  type_special: "TV special"
+  type_short: "Short"
+  type_cover_story: "Cover story"
+  type_light_novel: "Light novel"
+  type_crossover: "Crossover"
+  type_rewatch: "Panoorin muli"
+  type_episodes: "Episode"
+  tag_episodes: "Mga episode"
+  tag_skip: "Laktawan muna"
+  tag_optional: "Opsyonal"
+  tag_part: "Bahagi {n}"
+  tag_spoiler: "Spoiler: {level}"
+  watched_through: "Napanood hanggang {n}"
+  caught_up: "Abot na"
+  verb_watched: "Napanood"
+  verb_read: "Nabasa"
+  count_episodes_one: "{n} episode"
+  count_episodes_other: "{n} episode"
+  pick_up: "Mapapanood mo ang mga ito sa: {link_html}"
+  pays_off: "Binabawi ang: {links_html}"
+  alt_line: "Alternatibo: {where_html}. {note}"
+  alt_after: "pagkatapos ng episode {n}"
+  open_cover: "Buksan ang cover story ↗"
+  cover_title: "Cover Story: {name}"
+  group_steps_one: "{n} hakbang"
+  group_steps_other: "{n} hakbang"
+  warn_flag: "Babala sa spoiler"
+  warn_line: "<b>Laktawan ang opening {opening}</b> sa mga episode {range}."
+  warn_line_v: "<b>Laktawan ang opening {opening} (bersyon {version})</b> sa mga episode {range}."
+  warn_all: "Lahat ng babala"
+
+groups:
+  out-of-continuity-break:
+    title: "Pahinga sa labas ng pangunahing kuwento"
+    note: "Mga special, recap na pelikula, at ang mga episode na nilaktawan mo kanina."
+
+steps:
+  skip-291-292:
+    title: "Laktawan ang mga episode 291 at 292"
+    notes: "Mga kuwento ng alternatibong realidad na labas sa pangunahing kuwento. Papanoorin mo ang mga ito mamaya, sa pahinga sa labas ng pangunahing kuwento."
+  skip-303:
+    title: "Laktawan ang episode 303"
+  ep-336:
+    title: "Episode 336 (opsyonal)"
+    notes: "Labas sa pangunahing kuwento, pero masayang one-off na may isang napakaliit na pagbanggit sa isang normal na episode. Hindi ito nasa gitna ng isang arc, kaya ligtas itong panoorin dito."
+  skip-406-407:
+    title: "Laktawan ang mga episode 406 at 407"
+  skip-426-429:
+    title: "Laktawan ang mga episode 426–429"
+    notes: "Inihahanda ng mga ito ang isang pelikula. May mas magandang lugar para magpahinga na paparating."
+  rewatch-426-429:
+    title: "Panoorin ang mga episode 426–429"
+    notes: "Bumalik at panoorin ang mga episode na nilaktawan mo. Inihahanda nila ang pelikula. Isipin ang mga ito na parang flashback ni Luffy, magandang puwesto para sa ganoong pagbabalik-tanaw."
+  rewatch-oocs:
+    title: "Panoorin ang mga episode 291, 292, 303, 406, 407"
+  skip-895-896:
+    title: "Laktawan ang mga episode 895 at 896"
+  skip-907:
+    title: "Laktawan ang episode 907"
+  rewatch-895-896:
+    title: "Panoorin ang mga episode 895 at 896"
+    notes: "Magandang lugar para panoorin ang mga episode na kalalaktaw mo lang."
+  rewatch-907:
+    title: "Panoorin ang episode 907"
+    notes: "Magandang puwesto para magpahinga. Puwede mo itong gawin pagkatapos mismo ng Stampede, pero inilagay ito rito para hindi ka masyadong matagal na lumayo sa pangunahing kuwento."
+  skip-1029-1030:
+    title: "Laktawan ang mga episode 1029 at 1030 (at ang special pagkatapos ng 1030)"
+  rewatch-1029-1030:
+    title: "Panoorin ang mga episode 1029 at 1030"
+    notes: "Ito ang mga episode na naghahanda para sa Film: Red."
+  ova-monsters:
+    notes: "Batay sa isang one-shot na manga na isinulat ni Oda bago ang One Piece. May koneksyon sa kuwento. Dapat ay nasa Netflix."
+  toriko-1:
+    title: "Toriko Crossover 1: Toriko Episode 1 at One Piece Episode 492"
+    notes: "Crossover ng dalawang palabas. Karaniwang nilalaktawan sa mga opisyal na streaming site ang One Piece episode na ito."
+  toriko-2:
+    title: "Toriko Crossover 2: Toriko Episode 51 at One Piece Episode 542"
+  toriko-3:
+    title: "Toriko Crossover 3: Toriko Episode 99 at One Piece Episode 590"
+    notes: "Crossover din ito ng Dragon Ball."
+  short-sw-ep0:
+    notes: "Ito at ang susunod na ilang entry ay ilalayo ka sandali sa kuwento, pero ito ang pinakamagandang puwesto para sa unang beses na manonood dahil sa mga pagbanggit."
+    spoiler_note: "Ipinapakita ng unang minuto ang katapusan ng Strong World, kaya laktawan ito."
+  special-4:
+    notes: "Magandang puwesto para magpahinga. Inihahanda ng special na ito ang mga episode na labas sa pangunahing kuwento."
+  special-12:
+    notes: "Muling pagsasalaysay ng East Blue."
+    spoiler_note: "May spoiler sa mga credit."
+  movie-8:
+    notes: "Muling pagsasalaysay ng Alabasta."
+  special-13:
+    notes: "Muling pagsasalaysay ng Skypiea."
+  movie-9:
+    notes: "Muling pagsasalaysay ng Drum Island, na parang nangyari ang kuwento kasama ang ibang mga miyembro ng crew."
+  special-8:
+    spoiler_note: "Isang maliit na spoiler na maaaring nahulaan mo na mula sa mga pahiwatig ng kuwento, at isang mas malaki sa mga credit. Para sa mga unang beses na manonood: huwag panoorin ang mga credit."
+    alt_note: "Kung ayaw mo itong panoorin dito."
+  special-5:
+    notes: "Muling pagsasalaysay ng Arlong Park."
+  special-7:
+    notes: "Muling pagsasalaysay ng kuwento ng Merry. Ang mga bookmark ng episode ay direktang humahantong sa susunod na short, kaya panoorin man lang ang mga iyon."
+  novel-ace:
+    title: "One Piece: Ace's Story, light novel tomo 1 at 2"
+    notes: "Dalawang nobela na sumusunod sa unang paglalakbay ni Ace. Pinakamainam basahin ngayon dahil walang spoiler ang mga ito. Matagal itong basahin, kaya laktawan kung gusto mo."
+  special-11:
+    notes: "Imposibleng mailagay sa kuwento ang special na ito, ang susunod na short at ang pelikula. Ito ang pinakamagandang puwesto, ang talagang nilalayon."
+  movie-14:
+    notes: "Tulad ng Gold: imposibleng mailagay sa kuwento, pero magandang puwesto ito dahil sa koneksyon nito sa mga episode 895 at 896."
+  special-shanks:
+    notes: "Inilalagay ito ng ilang site sa pagitan ng mga episode 1030 at 1031."
+  cs-germa-1:
+    notes: "Sadyang hinati sa dalawang bahagi. Nakakasira ng ilang bagay kung babasahin nang sabay-sabay, dahil ang ilang bahagi nito ay mahalaga lang sa anime sa mas huli. Hindi pa ligtas para sa mga nanonood ng anime ang Bahagi 2."
+  present:
+    notes: "Abot ka na sa gabay. Ituloy ang pangunahing serye."
+
+openings:
+  "3": "Malaking spoiler para sa mga unang beses na manonood."
+  "6": "Nagpapakita ng mahahalagang sandali na darating pa, at ang ilan ay nangyayari pagkatapos nang magbago ang opening."
+  "17": "Medyo malaking spoiler."
+  "22": "May laman na itinuturing ng ilan na spoiler. Laktawan para sigurado."
+  "23v2": "May spoiler ang ikalawang bersyon ng opening 23."

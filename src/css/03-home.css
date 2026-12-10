@@ -1,0 +1,74 @@
+/* =======================================================================
+   8. HOME HERO - title, compass, "where am I?"
+   ======================================================================= */
+.hero { display: grid; grid-template-columns: 1fr 280px; align-items: center; gap: 30px; padding-top: 46px; margin-bottom: 34px; }
+.eyebrow { font-size: 15px; letter-spacing: .38em; text-transform: uppercase; color: var(--brass-hi); margin-bottom: 12px; }
+.hero h1 {
+  font-size: clamp(54px, 9vw, 96px); line-height: .92; color: var(--parch-d);
+  text-shadow: 0 3px 0 #7b1d17, 0 6px 0 #0a1a2a, 0 0 30px rgba(244, 200, 96, .25);
+}
+.hero h1 span { color: var(--brass-hi); }
+.lede { margin-top: 18px; font-size: clamp(19px, 2.3vw, 22px); color: rgba(243, 231, 200, .86); max-width: 560px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-compass { color: var(--brass); }
+.compass { width: 100%; height: auto; filter: drop-shadow(0 8px 24px rgba(0, 0, 0, .5)); }
+.compass .needle { transform-origin: 100px 100px; animation: needle 5s cubic-bezier(.3, 1.6, .5, 1) .6s both; }
+@keyframes needle { from { transform: rotate(-200deg); } to { transform: rotate(32deg); } }
+
+.where { margin-bottom: 34px; }
+.where form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.where label { color: var(--muted); }
+.where input {
+  width: 8.5rem; padding: 8px 12px; font: inherit; color: var(--parch); background: rgba(243, 231, 200, .07);
+  border: 1px solid rgba(243, 231, 200, .28); border-radius: 4px;
+}
+.where-out { margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(244, 200, 96, .3); }
+.where-out p { margin: .3rem 0; }
+.where-out ol { margin: .4rem 0 .8rem 1.3rem; }
+.where-out .acts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.where-hint { font-size: 16px; color: var(--muted); margin-top: 8px; }
+
+/* =======================================================================
+   9. HOW IT WORKS - three short points
+   ======================================================================= */
+.how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 46px; }
+.how .panel { padding: 14px 16px; }
+.how h3 { font-size: 22px; color: var(--brass-hi); margin-bottom: 4px; }
+.how p { font-size: 17px; color: var(--muted); line-height: 1.4; }
+
+/* =======================================================================
+   10. THE GRAND CHART - one island per saga, joined by a dashed route
+   ======================================================================= */
+.chart-head { margin-bottom: 18px; }
+.chart-head h2 { font-size: clamp(36px, 5vw, 48px); }
+.chart-head p { color: var(--muted); max-width: 640px; }
+.route-wrap { position: relative; }
+.route { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.route path { fill: none; stroke-linecap: round; }
+.route .route-base { stroke: rgba(243, 231, 200, .25); stroke-width: 3; stroke-dasharray: 2 11; }
+.route .route-done { stroke: var(--brass-hi); stroke-width: 4; filter: drop-shadow(0 0 6px rgba(244, 200, 96, .6)); }
+.islands { list-style: none; position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 34px 70px; }
+.islands li:nth-child(even) { margin-top: 56px; }
+
+.island {
+  display: block; text-decoration: none; color: var(--parch); border-radius: 12px; overflow: hidden;
+  background: #0b1d30; border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0, 0, 0, .4);
+  transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+.island:hover { transform: translateY(-5px); border-color: rgba(244, 200, 96, .65); box-shadow: 0 20px 44px rgba(0, 0, 0, .5); }
+.island-art { height: 150px; position: relative; overflow: hidden; }
+.island-art .scene { width: 100%; height: 100%; }
+.island-body { position: relative; padding: 12px 16px 16px; }
+.island-body .emblem { position: absolute; right: 14px; top: -22px; width: 44px; height: 44px; padding: 9px; border-radius: 50%; color: var(--brass-hi); background: #0b1d30; border: 1px solid rgba(244, 200, 96, .5); }
+.island-num { font-size: 14px; letter-spacing: .28em; text-transform: uppercase; color: var(--brass-hi); }
+.island h3 { font-size: 32px; margin-top: 2px; }
+.island .range { color: var(--muted); font-size: 17px; }
+.island .meter { margin: 10px 0 4px; }
+.island .count { font-size: 15px; color: var(--muted); }
+
+/* fog: hides the name + dims the art until you sail close (spoiler protection) */
+.island.fogged { cursor: not-allowed; }
+.island.fogged .island-art { filter: blur(7px) saturate(.35) brightness(.7); }
+.island.fogged h3, .island.fogged .range { color: rgba(243, 231, 200, .5); font-style: italic; }
+.island.fogged .emblem { visibility: hidden; } /* the icon would hint at the saga */
+.island.fogged:hover { transform: none; border-color: var(--line); box-shadow: 0 14px 34px rgba(0, 0, 0, .4); }

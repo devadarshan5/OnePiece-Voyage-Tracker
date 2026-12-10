@@ -1,0 +1,115 @@
+/* =======================================================================
+   11. SAGA HERO - painted banner + name
+   ======================================================================= */
+.saga-hero { position: relative; z-index: 2; margin-top: 18px; }
+.saga-hero .banner { position: relative; height: clamp(220px, 34vw, 320px); overflow: hidden; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(0, 0, 0, .5); }
+.saga-hero .banner .scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.saga-hero .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 10, 18, .1), rgba(4, 10, 18, .72)); }
+.banner-text { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 20px; }
+.crumbs { font-size: 15px; letter-spacing: .18em; text-transform: uppercase; color: var(--parch); opacity: .85; }
+.crumbs a { color: inherit; }
+.banner-text h1 { font-size: clamp(44px, 8vw, 80px); line-height: .95; color: #fff; text-shadow: 0 3px 0 rgba(0, 0, 0, .5), 0 0 28px rgba(0, 0, 0, .5); display: flex; align-items: center; gap: 14px; }
+.banner-text h1 .emblem { width: .7em; height: .7em; color: var(--brass-hi); flex-shrink: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pill { font-size: 15px; padding: 1px 12px; border: 1px solid rgba(243, 231, 200, .4); border-radius: 999px; background: rgba(4, 10, 18, .45); backdrop-filter: blur(3px); }
+
+/* =======================================================================
+   12. PROGRESS STRIP (sticks under the top of the screen) + SPOILER WARNINGS BOX
+   ======================================================================= */
+.strip { position: sticky; top: 0; z-index: 8; margin: 14px -22px 18px; padding: 8px 22px; background: rgba(7, 19, 31, .9); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+.strip-row { max-width: 936px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.strip .meter { flex: 1 1 140px; }
+.strip small { color: var(--muted); font-size: 16px; }
+
+.warnbox { margin-bottom: 18px; border-style: dashed; border-color: rgba(244, 200, 96, .4); background: rgba(226, 87, 76, .07); }
+.warnbox h2 { font-size: 24px; color: var(--brass-hi); margin: 0 0 8px; }
+.warnbox ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.warnbox li a { display: inline-block; text-decoration: none; padding: 3px 12px; border: 1px solid rgba(244, 200, 96, .4); border-radius: 999px; font-size: 16px; color: var(--parch); }
+.warnbox li a:hover { border-color: var(--brass-hi); color: var(--brass-hi); }
+
+/* =======================================================================
+   13. FILTER CHIPS
+   ======================================================================= */
+.filters { margin-bottom: 26px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { font: inherit; font-size: 16px; padding: 4px 14px; border: 1px solid rgba(243, 231, 200, .25); background: transparent; color: var(--muted); border-radius: 999px; cursor: pointer; transition: all .2s; }
+.chip:hover { border-color: rgba(244, 200, 96, .55); }
+.chip[aria-pressed="true"] { color: var(--brass-hi); border-color: rgba(244, 200, 96, .6); background: rgba(244, 200, 96, .1); }
+
+/* =======================================================================
+   14. THE VOYAGE - spine, ship and parchment cards
+   ======================================================================= */
+.voyage-wrap { position: relative; padding-left: 38px; }
+.spine { position: absolute; left: 13px; top: 8px; bottom: 8px; width: 3px; border-radius: 3px; background: rgba(243, 231, 200, .16); }
+.spine i { position: absolute; left: 0; top: 0; width: 100%; height: 0; border-radius: 3px; background: linear-gradient(180deg, var(--brass-hi), var(--coral)); transition: height .6s cubic-bezier(.4, 0, .2, 1); }
+.ship { position: absolute; left: -2px; top: 0; z-index: 3; width: 34px; color: var(--parch); transition: top .6s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .55)); animation: bob 3.2s ease-in-out infinite; }
+.ship-icon { width: 100%; height: auto; }
+@keyframes bob { 0%, 100% { transform: translateY(-2px) rotate(-3deg); } 50% { transform: translateY(2px) rotate(3deg); } }
+
+ol.voyage { list-style: none; }
+.step { position: relative; margin-bottom: 14px; --c: var(--c-eps); scroll-margin-top: 90px; }
+.step::before { content: ''; position: absolute; left: -32px; top: 20px; width: 13px; height: 13px; border-radius: 50%; background: var(--c); border: 3px solid var(--night); box-shadow: 0 0 0 1px var(--c); z-index: 2; }
+.k-run, .k-episodes { --c: var(--c-eps); } .k-movie { --c: var(--c-movie); }
+.k-special, .k-ova, .k-short { --c: var(--c-spec); } .k-cover_story { --c: var(--c-cover); }
+.k-crossover, .k-light_novel { --c: var(--c-extra); } .k-skip { --c: var(--c-skip); } .k-rewatch { --c: var(--c-rewatch); }
+
+.card {
+  position: relative; background: linear-gradient(180deg, #f6ebce, var(--parch)); color: var(--ink); border-radius: 6px 10px 8px 6px;
+  border-left: 6px solid var(--c); padding: 12px 16px 13px; box-shadow: 0 6px 18px rgba(0, 0, 0, .35), inset 0 0 40px rgba(150, 110, 40, .13);
+  transition: opacity .25s, transform .25s, box-shadow .25s;
+}
+.card h3 { font-size: 27px; color: var(--ink); line-height: 1.12; }
+.card .top { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+.card .sub { font-size: 16px; color: var(--ink-soft); }
+.card .n { margin-top: 4px; font-size: 18px; line-height: 1.4; color: var(--ink-soft); }
+.card a { color: #7a3a00; }
+.k-skip .card { background: rgba(243, 231, 200, .08); color: var(--parch); border-left-style: dashed; border: 1px dashed rgba(243, 231, 200, .35); border-left: 6px dashed var(--c); box-shadow: none; }
+.k-skip .card h3 { color: var(--parch); } .k-skip .card .n { color: var(--muted); } .k-skip .card a { color: var(--brass-hi); }
+.card.done { opacity: .5; }
+.card.done h3 { text-decoration: line-through; text-decoration-thickness: 1px; }
+.step.is-target .card, .step.is-target .card.done { opacity: 1; outline: 3px solid var(--brass-hi); outline-offset: 3px; box-shadow: 0 0 34px rgba(244, 200, 96, .5); }
+
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+.tag { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; padding: 0 10px; border-radius: 999px; border: 1px solid var(--c); color: var(--c); line-height: 20px; font-weight: 600; }
+.k-skip .tag { color: #b9c2cf; border-color: #7d8794; }
+.tag.opt { --c: #6a5b40; } .tag.sp-minor { --c: #96660a; } .tag.sp-major { --c: #b3362c; }
+.chk { display: inline-flex; gap: 8px; align-items: center; font-size: 16px; color: var(--ink-soft); white-space: nowrap; cursor: pointer; padding-top: 3px; }
+.chk input { width: 19px; height: 19px; accent-color: #b3362c; cursor: pointer; }
+.cta { display: inline-block; margin-top: 8px; padding: 3px 14px; border: 1.5px solid var(--c); border-radius: 3px; color: var(--c) !important; text-decoration: none; font-size: 17px; font-weight: 600; transition: background .2s; }
+.cta:hover { background: rgba(0, 0, 0, .06); }
+.alt { margin-top: 6px; font-size: 16px; color: var(--ink-soft); }
+.spoiler { margin-top: 7px; font-size: 17px; }
+.spoiler .linkbtn { color: #7a3a00; }
+.sp-body { margin-top: 6px; padding: 7px 12px; border-radius: 6px; background: rgba(179, 54, 44, .1); border: 1px solid rgba(179, 54, 44, .3); }
+
+/* =======================================================================
+   15. SPOILER WARNING BANNER (sits inside the episode block it affects)
+   ======================================================================= */
+.warn { margin-top: 10px; padding: 8px 12px; border-radius: 6px; background: rgba(179, 54, 44, .1); border: 1px dashed rgba(179, 54, 44, .6); font-size: 18px; color: var(--ink); }
+.warn.sev-major { background: rgba(179, 54, 44, .17); border-style: solid; }
+.warn-flag { display: inline-block; margin-right: 6px; padding: 0 10px; border-radius: 999px; background: #b3362c; color: #fff; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; line-height: 20px; font-weight: 600; }
+.warn b { font-weight: 700; }
+.warn-note { color: var(--ink-soft); }
+.warn .linkbtn { font-size: 16px; color: #7a3a00; margin-left: 4px; }
+
+/* =======================================================================
+   16. COLLAPSIBLE BLOCK (the out-of-continuity break)
+   ======================================================================= */
+.step-group { list-style: none; margin-bottom: 14px; }
+details.group { border: 1px dashed rgba(244, 200, 96, .45); background: rgba(226, 87, 76, .06); border-radius: 12px; padding: 12px 16px; }
+details.group > summary { cursor: pointer; font-family: var(--font-head); font-size: 27px; color: var(--brass-hi); }
+details.group .g-note { display: block; font-family: var(--font-body); font-size: 17px; color: var(--muted); }
+details.group > ol.voyage { margin-top: 14px; padding-left: 26px; position: relative; }
+details.group > ol.voyage::before { content: ''; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; background: rgba(244, 200, 96, .28); }
+details.group .step::before { left: -25px; }
+
+/* =======================================================================
+   17. PREVIOUS / NEXT SAGA
+   ======================================================================= */
+.saga-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px; }
+.saga-nav a { display: block; padding: 14px 18px; border-radius: 10px; text-decoration: none; color: var(--parch); border: 1px solid var(--line); background: rgba(243, 231, 200, .045); transition: border-color .2s, background .2s; }
+.saga-nav a:hover { border-color: rgba(244, 200, 96, .6); background: rgba(244, 200, 96, .07); }
+.saga-nav small { display: block; font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--brass-hi); }
+.saga-nav .name { font-family: var(--font-head); font-size: 28px; }
+.saga-nav .next { text-align: right; grid-column: 2; }
+.saga-nav a.fogged { opacity: .6; cursor: not-allowed; }

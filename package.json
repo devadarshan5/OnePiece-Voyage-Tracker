@@ -1,0 +1,22 @@
+{
+  "name": "onepiece-guide",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "A first-watch One Piece guide: one page per saga, built from a few data files.",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "build:readme": "node scripts/build-readme.js",
+    "build:site": "node scripts/build-site.js",
+    "check:dist": "node scripts/check-dist.js",
+    "build": "npm run validate && npm run build:readme && npm run build:site && npm run check:dist",
+    "test": "node tests/smoke.cjs",
+    "check": "npm run build && npm test"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

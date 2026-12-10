@@ -1,0 +1,32 @@
+# Openings that spoil things for first-time watchers.
+# skip_from / skip_to are inclusive episode numbers.
+- opening: 3
+  skip_from: 116
+  skip_to: 130        # safe to watch again from 131
+  severity: major
+  note: "Major spoiler for first-time watchers."
+
+- opening: 6
+  skip_from: 264
+  skip_to: 278
+  severity: moderate
+  note: "Shows major upcoming moments, some of which happen after the opening has already changed."
+
+- opening: 17
+  skip_from: 629
+  skip_to: 635        # safe from 636
+  severity: moderate
+  note: "A decent-sized spoiler."
+
+- opening: 22
+  skip_from: 892
+  skip_to: 913        # safe from 914
+  severity: minor
+  note: "Contains something some people consider a spoiler. Skip to be safe."
+
+- opening: 23
+  version: 2
+  skip_from: 976
+  skip_to: 988        # safe from 989
+  severity: moderate
+  note: "The second version of opening 23 contains a spoiler."

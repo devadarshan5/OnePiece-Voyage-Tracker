@@ -1,0 +1,235 @@
+# Nederlands. Dezelfde sleutels als data/lang/en.yml.
+# {naam} = een gat dat de site invult (laat staan), <b>..</b> = vet, _one/_other = enkelvoud/meervoud.
+code: nl
+
+ui:
+  # ---- op elke pagina
+  brand_a: "One Piece"
+  brand_b: "Kijkgids"
+  title_home: "One Piece Kijkgids"
+  title_saga: "{name} | One Piece Kijkgids"
+  meta_home: "De kijkvolgorde van One Piece voor wie voor het eerst kijkt: elk blok afleveringen, elke film, special en coververhaal, met een pagina per saga."
+  meta_saga: "{name}-saga (afleveringen {range}): wat je kijkt en in welke volgorde."
+  nav_label: "Gidsmenu"
+  nav_chart: "Zeekaart"
+  nav_warnings: "Waarschuwingen"
+  nav_language: "Taal"
+  lang_menu_title: "Kies een taal"
+  sound_off: "Geluid: uit"
+  sound_on: "Geluid: aan"
+  footer: "Onofficiële fangids. Coververhalen worden gelinkt, niet gehost. One Piece © Eiichiro Oda / Shueisha, Toei Animation. De illustraties op deze site zijn origineel en in code getekend."
+  drawer_close: "Menu sluiten"
+  drawer_intro_chart: "Vaar overal heen. Eilanden die je nog niet hebt bereikt blijven in de mist, zodat er niets wordt verklapt."
+  drawer_intro_warnings: "Sommige openings laten dingen zien die nog niet zijn gebeurd. Sla de opening over bij deze afleveringen. Elke waarschuwing staat ook op de plek waar hij van toepassing is."
+  drawer_opening: "Opening {opening}"
+  drawer_opening_v: "Opening {opening} (v{version})"
+  drawer_skip_safe: "<b>Sla hem over bij aflevering {from}–{to}.</b> Vanaf aflevering {next} kun je hem weer veilig kijken."
+  drawer_jump: "Ga naar deze afleveringen →"
+
+  # ---- woorden en reeksen
+  present: "heden"
+  episodes_range: "Afleveringen {range}"
+  episode_label_one: "Aflevering {range}"
+  episode_label_other: "Afleveringen {range}"
+  steps_count: "{done} / {total} stappen"
+  total_steps: "{done} / {total} stappen ({pct}%)"
+  level_minor: "klein"
+  level_moderate: "matig"
+  level_major: "groot"
+
+  # ---- startpagina
+  home_eyebrow: "Voor wie voor het eerst kijkt"
+  home_lede: "De volgorde om het in te kijken: elk blok afleveringen, elke film, special en coververhaal, met wat je moet overslaan en wanneer je erop terugkomt."
+  cta_start: "Begin de reis"
+  cta_continue: "Zet de reis voort"
+  cta_done: "Je bent helemaal bij"
+  cta_chart: "Bekijk de zeekaart"
+  continue_begins: "Begint met: {label}."
+  continue_next: "Hierna: {label} · {saga}"
+  continue_done: "Elke stap in de gids is afgevinkt."
+  where_title: "Waar ben ik?"
+  where_label: "Laatste aflevering die je zag"
+  where_placeholder: "bijv. 520"
+  where_button: "Zoek mijn plek"
+  where_type: "Typ een afleveringsnummer, zoals 520."
+  where_unknown: "Aflevering {n} staat nog niet in de gids."
+  where_final: "Je zit in het laatste stuk: <b>{label}</b>. Je bent bij met de gids."
+  where_last: "Aflevering {n} is de laatste van <b>{label}</b> ({saga})."
+  where_inside: "Je zit in <b>{label}</b> ({saga}). Kijk door tot en met aflevering <b>{to}</b>."
+  where_optional: "Aflevering {n} is de optionele aflevering buiten de hoofdlijn in {saga}."
+  where_skipped: "Aflevering {n} sla je de eerste keer over. Je pakt hem op bij <b>{later}</b>."
+  where_later_fallback: "een latere stap"
+  where_then: "<b>Daarna:</b>"
+  where_warn: "Sla opening {opening} over bij afleveringen {range}."
+  where_go: "Breng me erheen"
+  where_mark: "Vink alles ervoor af als bekeken"
+  where_marked: "Klaar. Je voortgang is opgeslagen in deze browser."
+  how_1_title: "Volg de kaart"
+  how_1_text: "Elk eiland is een saga met een eigen pagina. Volg de route naar beneden; het scheepje wijst je volgende stap aan."
+  how_2_title: "Vink af terwijl je kijkt"
+  how_2_text: "Vink elke stap af. Je voortgang wordt alleen in deze browser opgeslagen, er wordt niets verstuurd."
+  how_3_title: "Ontwijk de spoilers"
+  how_3_text: "Waarschuwingen staan precies waar ze gelden, en de knop Waarschuwingen toont elke opening die je moet overslaan."
+  chart_title: "De Grote Zeekaart"
+  chart_intro: "Eilanden die je nog niet hebt bereikt blijven in de mist, zodat de namen niets verklappen."
+  chart_reveal: "Toon de hele kaart"
+  chart_hide: "Verberg de onontdekte eilanden weer"
+  chart_reset: "Voortgang wissen"
+  chart_reset_confirm: "Alle opgeslagen voortgang in deze browser wissen?"
+  saga_n_of: "Saga {n} van {total}"
+  fog_name: "Onontgonnen wateren"
+  fog_range: "Onontgonnen"
+  fog_toast: "Onontgonnen wateren. Blijf kijken om er te komen, of gebruik “Toon de hele kaart”."
+
+  # ---- sagapagina's
+  crumbs_chart: "De Grote Zeekaart"
+  pill_movies_one: "{n} film"
+  pill_movies_other: "{n} films"
+  pill_specials_one: "{n} special of short"
+  pill_specials_other: "{n} specials en shorts"
+  pill_covers_one: "{n} coververhaal"
+  pill_covers_other: "{n} coververhalen"
+  jump_next: "Naar mijn plek"
+  jump_done: "Alles in deze saga is afgevinkt."
+  warnbox_title: "Spoilerwaarschuwingen op deze pagina"
+  warnbox_item: "Opening {opening} · sla afleveringen {range} over"
+  warnbox_item_v: "Opening {opening} (v{version}) · sla afleveringen {range} over"
+  filters_title: "Toon"
+  chip_eps: "Afleveringen"
+  chip_movie: "Films"
+  chip_spec: "Specials en shorts"
+  chip_cover: "Coververhalen"
+  chip_extra: "Crossovers en romans"
+  chip_optional: "Optionele onderdelen"
+  chip_hide_done: "Verberg bekeken"
+  chip_spoilers: "Toon spoilernotities"
+  nav_other: "Andere sagas"
+  nav_prev: "Vorige saga"
+  nav_next: "Volgende saga"
+  spoiler_show: "Toon spoilernotitie"
+  spoiler_hide: "Verberg spoilernotitie"
+
+  # ---- stapkaarten
+  type_ova: "OVA"
+  type_movie: "Film"
+  type_special: "Tv-special"
+  type_short: "Short"
+  type_cover_story: "Coververhaal"
+  type_light_novel: "Light novel"
+  type_crossover: "Crossover"
+  type_rewatch: "Herkijken"
+  type_episodes: "Aflevering"
+  tag_episodes: "Afleveringen"
+  tag_skip: "Nu overslaan"
+  tag_optional: "Optioneel"
+  tag_part: "Deel {n}"
+  tag_spoiler: "Spoiler: {level}"
+  watched_through: "Gekeken t/m {n}"
+  caught_up: "Helemaal bij"
+  verb_watched: "Gekeken"
+  verb_read: "Gelezen"
+  count_episodes_one: "{n} aflevering"
+  count_episodes_other: "{n} afleveringen"
+  pick_up: "Je pakt deze op bij: {link_html}"
+  pays_off: "Haalt in: {links_html}"
+  alt_line: "Alternatief: {where_html}. {note}"
+  alt_after: "na aflevering {n}"
+  open_cover: "Open coververhaal ↗"
+  cover_title: "Coververhaal: {name}"
+  group_steps_one: "{n} stap"
+  group_steps_other: "{n} stappen"
+  warn_flag: "Spoilerwaarschuwing"
+  warn_line: "<b>Sla opening {opening} over</b> bij afleveringen {range}."
+  warn_line_v: "<b>Sla opening {opening} (versie {version}) over</b> bij afleveringen {range}."
+  warn_all: "Alle waarschuwingen"
+
+groups:
+  out-of-continuity-break:
+    title: "Pauze buiten de hoofdlijn"
+    note: "Specials, samenvattingsfilms en de afleveringen die je eerder hebt overgeslagen."
+
+steps:
+  skip-291-292:
+    title: "Sla aflevering 291 en 292 over"
+    notes: "Verhalen over een alternatieve werkelijkheid, buiten de hoofdlijn. Die kijk je later, in de pauze buiten de hoofdlijn."
+  skip-303:
+    title: "Sla aflevering 303 over"
+  ep-336:
+    title: "Aflevering 336 (optioneel)"
+    notes: "Buiten de hoofdlijn, maar een leuke losse aflevering met één heel kleine verwijzing in een gewone aflevering. Staat niet midden in een verhaalboog, dus hier kun je hem veilig kijken."
+  skip-406-407:
+    title: "Sla aflevering 406 en 407 over"
+  skip-426-429:
+    title: "Sla aflevering 426–429 over"
+    notes: "Deze bereiden een film voor. Er komt straks een beter moment voor een pauze."
+  rewatch-426-429:
+    title: "Kijk aflevering 426–429"
+    notes: "Ga terug en kijk de afleveringen die je hebt overgeslagen. Ze bereiden de film voor. Zie ze als een flashback van Luffy, een mooi moment voor zo'n terugblik."
+  rewatch-oocs:
+    title: "Kijk aflevering 291, 292, 303, 406 en 407"
+  skip-895-896:
+    title: "Sla aflevering 895 en 896 over"
+  skip-907:
+    title: "Sla aflevering 907 over"
+  rewatch-895-896:
+    title: "Kijk aflevering 895 en 896"
+    notes: "Een goede plek om de afleveringen te kijken die je net hebt overgeslagen."
+  rewatch-907:
+    title: "Kijk aflevering 907"
+    notes: "Een goed pauzemoment. Je kunt het direct na Stampede doen, maar het staat hier zodat je het hoofdverhaal niet te lang verlaat."
+  skip-1029-1030:
+    title: "Sla aflevering 1029 en 1030 over (en de special na 1030)"
+  rewatch-1029-1030:
+    title: "Kijk aflevering 1029 en 1030"
+    notes: "Dit zijn de voorbereidende afleveringen voor Film: Red."
+  ova-monsters:
+    notes: "Gebaseerd op een one-shotmanga die Oda schreef vóór One Piece. Hangt samen met het verhaal. Zou op Netflix moeten staan."
+  toriko-1:
+    title: "Toriko-crossover 1: Toriko aflevering 1 en One Piece aflevering 492"
+    notes: "Crossover tussen de twee series. Deze One Piece-aflevering wordt op officiële streamingsites meestal overgeslagen."
+  toriko-2:
+    title: "Toriko-crossover 2: Toriko aflevering 51 en One Piece aflevering 542"
+  toriko-3:
+    title: "Toriko-crossover 3: Toriko aflevering 99 en One Piece aflevering 590"
+    notes: "Ook een crossover met Dragon Ball."
+  short-sw-ep0:
+    notes: "Dit en de volgende onderdelen halen je even uit het verhaal, maar voor wie voor het eerst kijkt is dit de beste plek vanwege de verwijzingen."
+    spoiler_note: "De eerste minuut toont het einde van Strong World, dus sla die over."
+  special-4:
+    notes: "Een goed moment voor een pauze. Deze special bereidt de afleveringen buiten de hoofdlijn voor."
+  special-12:
+    notes: "Een hervertelling van East Blue."
+    spoiler_note: "Tijdens de aftiteling zit een spoiler."
+  movie-8:
+    notes: "Een hervertelling van Alabasta."
+  special-13:
+    notes: "Een hervertelling van Skypiea."
+  movie-9:
+    notes: "Een hervertelling van Drum Island, alsof het verhaal met andere bemanningsleden plaatsvond."
+  special-8:
+    spoiler_note: "Eén kleine spoiler die je misschien al uit de aanwijzingen in het verhaal had geraden, en een veel grotere in de aftiteling. Voor wie voor het eerst kijkt: kijk de aftiteling niet."
+    alt_note: "Als je het liever niet hier kijkt."
+  special-5:
+    notes: "Een hervertelling van Arlong Park."
+  special-7:
+    notes: "Een hervertelling van het verhaal van de Merry. De bladwijzers van de aflevering leiden rechtstreeks naar de volgende short, dus kijk die in elk geval."
+  novel-ace:
+    title: "One Piece: Ace's Story, light novels deel 1 en 2"
+    notes: "Twee romans over de vroege reis van Ace. Je leest ze het best nu, want ze bevatten geen spoilers. Het kost wat tijd, dus sla ze gerust over."
+  special-11:
+    notes: "Deze special, de volgende short en de film zijn onmogelijk in het verhaal te plaatsen. Dit is de beste, bedoelde plek."
+  movie-14:
+    notes: "Net als Gold: onmogelijk in het verhaal te plaatsen, maar dit is een goede plek vanwege de band met aflevering 895 en 896."
+  special-shanks:
+    notes: "Sommige sites plaatsen dit tussen aflevering 1030 en 1031."
+  cs-germa-1:
+    notes: "Bewust in twee delen gesplitst. Alles in één keer lezen verpest dingen, want delen ervan spelen pas later in de anime een rol. Deel 2 is nog niet veilig voor anime-kijkers."
+  present:
+    notes: "Je bent bij met de gids. Ga verder met de hoofdserie."
+
+openings:
+  "3": "Grote spoiler voor wie voor het eerst kijkt."
+  "6": "Toont belangrijke momenten die nog gaan komen, waarvan sommige pas gebeuren nadat de opening al is veranderd."
+  "17": "Een flinke spoiler."
+  "22": "Bevat iets wat sommigen een spoiler vinden. Sla hem over voor de zekerheid."
+  "23v2": "De tweede versie van opening 23 bevat een spoiler."

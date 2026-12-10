@@ -1,0 +1,41 @@
+/* =======================================================================
+   18. SMALLER SCREENS
+   ======================================================================= */
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-compass { max-width: 200px; order: -1; margin-bottom: -6px; }
+  .how { grid-template-columns: 1fr; }
+  .islands { grid-template-columns: 1fr; gap: 26px; }
+  .islands li:nth-child(even) { margin-top: 0; }
+}
+@media (max-width: 560px) {
+  body { font-size: 18px; }
+  .wrap, .topbar, .signature { padding-left: 16px; padding-right: 16px; }
+  .strip { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+  .tb-btn span.lbl { display: none; }
+  .tb-btn { padding: 6px 11px; }
+  .top-actions { flex-wrap: nowrap; }
+  .brand { font-size: 20px; }
+  .brand b { display: none; } /* on a phone the top bar shows just "One Piece"; long names in other languages would squeeze the buttons */
+  .brand svg { width: 24px; height: 24px; }
+  .btn { width: 100%; justify-content: center; }
+  .card .top { flex-direction: column; gap: 2px; }
+  .card h3 { font-size: 24px; }
+  .banner-text { left: 16px; right: 16px; bottom: 14px; }
+  .saga-nav { grid-template-columns: 1fr; }
+  .saga-nav .next { grid-column: 1; text-align: left; }
+  .voyage-wrap { padding-left: 32px; }
+  .step::before { left: -27px; }
+  .ship { width: 28px; left: -2px; }
+}
+
+/* =======================================================================
+   19. REDUCED MOTION - switch off the decorative movement
+   ======================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .rise { animation: none; opacity: 1; transform: none; }
+  .grain, .ship, .compass .needle { animation: none; }
+  .compass .needle { transform: rotate(32deg); }
+  .wipe { display: none; }
+  .meter > i, .spine i, .ship, .drawer { transition: none; }
+}

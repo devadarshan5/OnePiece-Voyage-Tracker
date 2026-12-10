@@ -1,0 +1,444 @@
+# Master watch order — the single source of truth.
+#
+# Entries run top to bottom. Episode runs (e.g. "episodes 9-18") are NOT written here;
+# scripts/lib.js generates them from the gaps between `after_episode` markers.
+#
+# Fields
+#   id             unique slug
+#   type           ova | movie | special | short | cover_story | light_novel | crossover
+#                  | skip | rewatch | episodes
+#   title          display title
+#   after_episode  starts a new block: watch episodes up to this number first.
+#                  Entries without it stay in the same block as the entry above.
+#   required       false = optional (default true)
+#   spoiler        none | minor | major   (default none)
+#   spoiler_note   what the spoiler is (hidden behind a click on the site)
+#   notes          plain guidance
+#   link           external URL (cover stories). Linked, never copied.
+#   part           for split items (e.g. Germa cover story part 1)
+#   group          named block the site can collapse
+#   skip_episodes  (skip) episodes to skip; each needs a later `rewatch` entry
+#   watch_later_at (skip) id of the rewatch entry
+#   episodes       (rewatch / episodes) the episode numbers watched at this point
+#   rewatch_of     (rewatch) id of the skip entry it pays off
+#   alt_placement  { after_episode, note } alternative spot for the entry
+#   ref_episode    (crossover) the episode number the crossover uses (informational)
+
+# ---------------------------------------------------------------- East Blue → Baroque Works
+- id: ova-ganzack
+  type: ova
+  title: "OVA: Defeat Him! The Pirate Ganzack"
+  after_episode: 8
+
+- id: movie-1
+  type: movie
+  title: "Movie 1: One Piece: The Movie"
+  after_episode: 18
+
+- id: special-1
+  type: special
+  title: "TV Special 1: Adventure in the Ocean's Navel"
+  after_episode: 53
+
+- id: short-jango
+  type: short
+  title: "Short: Jango's Dance Carnival"
+
+- id: movie-2
+  type: movie
+  title: "Movie 2: Clockwork Island Adventure"
+
+- id: movie-3
+  type: movie
+  title: "Movie 3: Chopper's Kingdom on the Island of Strange Animals"
+  after_episode: 91
+
+- id: short-dream-soccer
+  type: short
+  title: "Short: Dream Soccer King"
+  after_episode: 92
+
+- id: cs-jango
+  type: cover_story
+  title: "Jango Cover Story"
+  link: "https://imgur.com/a/j3BCPUu"
+
+- id: movie-4
+  type: movie
+  title: "Movie 4: Dead End Adventure"
+  after_episode: 138
+
+- id: special-2
+  type: special
+  title: "TV Special 2: Open Upon the Great Sea! A Father's Huge, HUGE Dream!"
+
+- id: cs-hatchan
+  type: cover_story
+  title: "Hatchan Cover Story"
+  link: "https://imgur.com/a/YnAxdiD"
+
+- id: cs-wapol
+  type: cover_story
+  title: "Wapol Cover Story"
+  link: "https://imgur.com/a/xx5Fb3v"
+  after_episode: 195
+
+- id: cs-ace
+  type: cover_story
+  title: "Ace Cover Story"
+  link: "https://imgur.com/a/kuqSaGo"
+  after_episode: 206
+
+- id: special-3
+  type: special
+  title: "TV Special 3: Protect! The Last Great Performance"
+  after_episode: 219
+
+- id: short-baseball
+  type: short
+  title: "Short: Take Aim! The Pirate Baseball King"
+
+- id: movie-5
+  type: movie
+  title: "Movie 5: The Cursed Holy Sword"
+
+- id: movie-6
+  type: movie
+  title: "Movie 6: Baron Omatsuri and the Secret Island"
+  after_episode: 224
+
+- id: movie-7
+  type: movie
+  title: "Movie 7: The Giant Mechanical Soldier of the Karakuri Castle"
+
+- id: cs-gedatsu
+  type: cover_story
+  title: "Gedatsu Cover Story"
+  link: "https://imgur.com/a/8omeL9v"
+
+- id: skip-291-292
+  type: skip
+  title: "Skip episodes 291 & 292"
+  after_episode: 290
+  skip_episodes: [291, 292]
+  watch_later_at: rewatch-oocs
+  notes: "Out-of-continuity alternate reality stories. You watch them later, in the out-of-continuity break."
+
+- id: skip-303
+  type: skip
+  title: "Skip episode 303"
+  after_episode: 302
+  skip_episodes: [303]
+  watch_later_at: rewatch-oocs
+
+- id: cs-baroque-works
+  type: cover_story
+  title: "Baroque Works Cover Story"
+  link: "https://imgur.com/a/HJPtmeD"
+  after_episode: 325
+
+- id: ep-336
+  type: episodes
+  title: "Episode 336 (optional)"
+  after_episode: 335
+  episodes: [336]
+  required: false
+  notes: "Out of continuity, but a fun one-off with one very small reference in a normal episode. Not placed mid-arc, so it's safe to watch here."
+
+# ---------------------------------------------------------------- Water 7 era
+- id: ova-monsters
+  type: ova
+  title: "OVA: Monsters: 103 Mercies Dragon Damnation"
+  after_episode: 384
+  notes: "Based on a one-shot manga Oda wrote before One Piece. Ties into the story. Should be on Netflix."
+
+- id: ova-romance-dawn
+  type: ova
+  title: "OVA: Romance Dawn Story"
+
+- id: cs-skypeia
+  type: cover_story
+  title: "Skypeia Cover Story"
+  link: "https://imgur.com/a/YsHFyiR"
+
+- id: movie-11
+  type: movie
+  title: "Movie 11: One Piece 3D: Straw Hat Chase"
+
+- id: short-trap-coaster
+  type: short
+  title: "Short: One Piece 3D: Trap Coaster"
+
+- id: toriko-1
+  type: crossover
+  title: "Toriko Crossover 1: Toriko Episode 1 & One Piece Episode 492"
+  ref_episode: 492
+  notes: "Crossover between the two shows. This One Piece episode is usually skipped on official streaming sites."
+
+- id: cs-water-7
+  type: cover_story
+  title: "Water 7 Cover Story"
+  link: "https://imgur.com/a/HhcVDKY"
+
+- id: skip-406-407
+  type: skip
+  title: "Skip episodes 406 & 407"
+  after_episode: 405
+  skip_episodes: [406, 407]
+  watch_later_at: rewatch-oocs
+
+- id: skip-426-429
+  type: skip
+  title: "Skip episodes 426-429"
+  after_episode: 425
+  skip_episodes: [426, 427, 428, 429]
+  watch_later_at: rewatch-426-429
+  notes: "These set up a movie. There's a better break spot coming up."
+
+- id: short-sw-ep0
+  type: short
+  title: "Short: Strong World Episode 0"
+  after_episode: 456
+  spoiler: minor
+  spoiler_note: "The first minute shows the end of Strong World, so skip it."
+  notes: "This and the next few entries take you out of the story for a bit, but it's the best spot for a first-timer because of the references."
+
+- id: rewatch-426-429
+  type: rewatch
+  title: "Watch episodes 426-429"
+  episodes: [426, 427, 428, 429]
+  rewatch_of: skip-426-429
+  notes: "Go back and watch the episodes you skipped. They set up the movie. Think of them as a flashback Luffy is having — a good spot for that kind of reflection."
+
+- id: movie-10
+  type: movie
+  title: "Movie 10: Strong World"
+
+# ---------------------------------------------------------------- Out-of-continuity break
+- id: special-4
+  type: special
+  title: "TV Special 4: End of Year Special Project! The Detective Memoirs of Chief"
+  after_episode: 516
+  group: out-of-continuity-break
+  notes: "A good spot for a break. This special sets up the out-of-continuity episodes."
+
+- id: rewatch-oocs
+  type: rewatch
+  title: "Watch episodes 291, 292, 303, 406, 407"
+  episodes: [291, 292, 303, 406, 407]
+  rewatch_of: [skip-291-292, skip-303, skip-406-407]
+  group: out-of-continuity-break
+
+- id: special-12
+  type: special
+  title: "TV Special 12: Episode of East Blue"
+  group: out-of-continuity-break
+  spoiler: minor
+  spoiler_note: "There is a spoiler during the credits."
+  notes: "East Blue retelling."
+
+- id: movie-8
+  type: movie
+  title: "Movie 8: Desert Princess and the Pirates"
+  group: out-of-continuity-break
+  notes: "Alabasta retelling."
+
+- id: special-13
+  type: special
+  title: "TV Special 13: Episode of Skypeia"
+  group: out-of-continuity-break
+  notes: "Skypeia retelling."
+
+- id: movie-9
+  type: movie
+  title: "Movie 9: Episode of Chopper Plus: Bloom in Winter, Miracle Sakura"
+  group: out-of-continuity-break
+  notes: "A Drum Island retelling, as if the story took place with different crew members."
+
+- id: special-8
+  type: special
+  title: "TV Special 8: 3D2Y"
+  group: out-of-continuity-break
+  spoiler: major
+  spoiler_note: "One minor spoiler you may have already guessed from the story's clues, and a much larger one in the credits. First-timers: do not watch the credits."
+  alt_placement:
+    after_episode: 746
+    note: "If you'd rather not watch it here."
+
+# ---------------------------------------------------------------- Post-Enies Lobby → Dressrosa
+- id: fan-letter
+  type: special
+  title: "One Piece Fan Letter"
+  after_episode: 522
+
+- id: special-5
+  type: special
+  title: "TV Special 5: Episode of Nami"
+  notes: "Arlong Park retelling."
+
+- id: special-7
+  type: special
+  title: "TV Special 7: Episode of Merry"
+  after_episode: 578
+  notes: "A retelling of the Merry's story. The bookmarks of the episode lead directly into the next short, so at least watch those."
+
+- id: short-glorious-island
+  type: short
+  title: "Short 6: Glorious Island"
+
+- id: movie-12
+  type: movie
+  title: "Movie 12: Film Z"
+
+- id: cs-decks
+  type: cover_story
+  title: "Decks of the World Cover Story"
+  link: "https://imgur.com/a/3Zva6i7"
+
+- id: toriko-2
+  type: crossover
+  title: "Toriko Crossover 2: Toriko Episode 51 & One Piece Episode 542"
+  ref_episode: 542
+
+- id: special-6
+  type: special
+  title: "TV Special 6: Episode of Luffy"
+
+- id: special-10
+  type: special
+  title: "TV Special 10: Adventure in Nebulandia"
+
+- id: novel-ace
+  type: light_novel
+  title: "One Piece: Ace's Story, light novel volumes 1 & 2"
+  required: false
+  notes: "Two novels following Ace's early journey. Best read now because they contain no spoilers. It takes a while, so skip if you like."
+
+- id: toriko-3
+  type: crossover
+  title: "Toriko Crossover 3: Toriko Episode 99 & One Piece Episode 590"
+  ref_episode: 590
+  notes: "Also a Dragon Ball crossover."
+
+- id: cs-caribou
+  type: cover_story
+  title: "Caribou Cover Story"
+  link: "https://imgur.com/a/D8WmTCA"
+  after_episode: 625
+
+- id: special-9
+  type: special
+  title: "TV Special 9: Episode of Sabo"
+  after_episode: 679
+
+- id: cs-jimbei
+  type: cover_story
+  title: "Jimbei Cover Story"
+  link: "https://imgur.com/a/XQn0AQU"
+  after_episode: 739
+
+- id: cs-bounty
+  type: cover_story
+  title: "Bounty Cover Story"
+  link: "https://imgur.com/a/BP874Gj"
+  after_episode: 746
+
+# ---------------------------------------------------------------- Gold, Wano-adjacent
+- id: special-11
+  type: special
+  title: "TV Special 11: Heart of Gold"
+  after_episode: 750
+  notes: "This special, the next short and the movie are impossible to place in the story. This is the best, intended spot."
+
+- id: short-gold-ep0
+  type: short
+  title: "Short: Gold Episode 0"
+
+- id: movie-13
+  type: movie
+  title: "Movie 13: Film Gold"
+
+- id: cs-grand-fleet
+  type: cover_story
+  title: "Grand Fleet Cover Story"
+  link: "https://imgur.com/a/JwVkjEr"
+  after_episode: 877
+
+- id: skip-895-896
+  type: skip
+  title: "Skip episodes 895 & 896"
+  after_episode: 894
+  skip_episodes: [895, 896]
+  watch_later_at: rewatch-895-896
+
+- id: skip-907
+  type: skip
+  title: "Skip episode 907"
+  after_episode: 906
+  skip_episodes: [907]
+  watch_later_at: rewatch-907
+
+- id: cs-bege
+  type: cover_story
+  title: "Bege Cover Story"
+  link: "https://imgur.com/a/HtP8fla"
+  after_episode: 916
+
+- id: rewatch-895-896
+  type: rewatch
+  title: "Watch episodes 895 & 896"
+  episodes: [895, 896]
+  rewatch_of: skip-895-896
+  notes: "A good place to watch the episodes you just skipped."
+
+- id: movie-14
+  type: movie
+  title: "Movie 14: Stampede"
+  notes: "Similar to Gold: impossible to place in the story, but this is a good spot because of its connection to episodes 895 & 896."
+
+- id: rewatch-907
+  type: rewatch
+  title: "Watch episode 907"
+  after_episode: 956
+  episodes: [907]
+  rewatch_of: skip-907
+  notes: "A good break point. You could do it right after Stampede, but it's placed here so you don't leave the main story for too long."
+
+# ---------------------------------------------------------------- Wano → present
+- id: skip-1029-1030
+  type: skip
+  title: "Skip episodes 1029 & 1030 (and the special after 1030)"
+  after_episode: 1028
+  skip_episodes: [1029, 1030]
+  watch_later_at: rewatch-1029-1030
+
+- id: rewatch-1029-1030
+  type: rewatch
+  title: "Watch episodes 1029 & 1030"
+  after_episode: 1086
+  episodes: [1029, 1030]
+  rewatch_of: skip-1029-1030
+  notes: "These are the set-up episodes for Film: Red."
+
+- id: special-shanks
+  type: special
+  title: "TV Special: The Captain's Log of the Legend! Red-Haired Shanks!"
+  notes: "Some sites list this between episodes 1030 and 1031."
+
+- id: movie-15
+  type: movie
+  title: "Movie 15: Film Red"
+
+- id: cs-germa-1
+  type: cover_story
+  title: "Germa Cover Story (Part 1)"
+  part: 1
+  link: "https://imgur.com/a/fHsYkqW"
+  notes: "Split into two parts on purpose. Reading it all at once spoils things, because parts of it only come into play later in the anime. Part 2 is not yet safe for anime viewers."
+
+- id: present
+  type: episodes
+  title: "Watch episodes 1087 – present"
+  after_episode: 1086
+  episodes_to: present
+  notes: "You're caught up on the guide. Continue with the main series."
