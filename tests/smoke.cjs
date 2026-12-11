@@ -66,6 +66,7 @@ function expect(name, cond, detail) {
     expect('reveal removes all fog', (await page.locator('.island.fogged').count()) === 0);
     await page.click('#revealBtn');
     expect('home lists 12 sagas, Elbaph last', D.sagas.length === 12 && D.sagas[11].id === 'elbaph' && D.sagas[10].to === 1155 && D.sagas[11].from === 1156);
+    expect('Wano ends at 1088 and Egghead starts at 1089', D.sagas[9].id === 'wano' && D.sagas[9].to === 1088 && D.sagas[10].id === 'egghead' && D.sagas[10].from === 1089);
 
     // where am I
     await page.fill('#ep', '520');
@@ -214,6 +215,54 @@ function expect(name, cond, detail) {
     expect('Tamil page asks for the Tamil font', (await page.content()).includes('Noto+Serif+Tamil'));
     expect('Tamil page is in Tamil', /[஀-௿]/.test(await page.innerText('#whereH')));
     expect('no JS errors during the language tests', errs.length === 0, errs.join('; '));
+    await ctx.close();
+  }
+
+  if (!only.length || only.includes('index.html')) {
+    // ------------------------------------------------------------ 4b. link previews, footer, corrections, airing note
+    const site = require('js-yaml').load(fs.readFileSync(path.resolve(__dirname, '..', 'data', 'site.yml'), 'utf8'));
+    const version = require('../package.json').version;
+    const ctx = await browser.newContext({ viewport: { width: 1200, height: 900 } });
+    const page = await ctx.newPage();
+    const errs = [];
+    page.on('pageerror', (e) => errs.push(e.message));
+    for (const l of LANGS) {
+      for (const file of ['index.html', 'wano.html']) {
+        await page.goto(url(`${dirOf(l.code)}${file}`));
+        await page.waitForTimeout(250);
+        const where = `${l.code}/${file}`;
+        const abs = `${site.url}${dirOf(l.code)}${file === 'index.html' ? '' : file}`;
+        const D = await page.evaluate(() => window.OPG_DATA);
+        const head = (sel, attr) => page.getAttribute(sel, attr);
+        expect(`${where}: canonical address`, (await head('link[rel="canonical"]', 'href')) === abs);
+        expect(`${where}: hreflang links for every language + x-default`, (await page.locator('link[rel="alternate"][hreflang]').count()) === LANGS.length + 1);
+        expect(`${where}: link preview image is an absolute address`, (await head('meta[property="og:image"]', 'content')) === `${site.url}assets/og.jpg`);
+        expect(`${where}: link preview has a title and description`, (await head('meta[property="og:title"]', 'content')).length > 3 && (await head('meta[property="og:description"]', 'content')).length > 10);
+        const iconOk = await page.evaluate(() => new Promise((res) => {
+          const i = new Image();
+          i.onload = () => res(i.naturalWidth >= 32); i.onerror = () => res(false);
+          i.src = document.querySelector('link[rel="icon"]').href;
+        }));
+        expect(`${where}: tab icon file loads`, iconOk);
+
+        // footer: version, date, newest episode, and the correction link for THIS page
+        const meta = await page.innerText('.sig-meta');
+        expect(`${where}: footer shows version ${version} and episode ${site.last_episode}`, meta.includes(version) && meta.includes(String(site.last_episode)), meta);
+        expect(`${where}: footer shows the update year`, meta.includes(site.data_updated.slice(0, 4)), meta);
+        expect(`${where}: footer has the translated correction link`, (await page.innerText('.fix-link')) === D.ui.suggest_fix.replace(/ ([:;?!»%])/g, '\u00a0$1'));
+        const q = new URL(await page.getAttribute('.fix-link', 'href'));
+        expect(`${where}: correction link opens a new issue in the repository`, `${q.origin}${q.pathname}` === `${site.repo}/issues/new`);
+        expect(`${where}: correction link names the page and the language`, q.searchParams.get('body').includes(abs) && q.searchParams.get('body').includes(`(${l.code})`) && q.searchParams.get('title').includes(`(${l.code})`));
+      }
+      // the airing note on the newest saga's page
+      await page.goto(url(`${dirOf(l.code)}elbaph.html`));
+      await page.waitForTimeout(250);
+      const D = await page.evaluate(() => window.OPG_DATA);
+      const want = D.ui[site.airing === 'break' ? 'airing_break' : 'airing_on'].replace('{last}', site.last_episode).replace('{year}', site.resume_year).replace(/ ([:;?!»%])/g, '\u00a0$1');
+      const got = (await page.innerText('.airing')).replace(/\s/g, ' ');
+      expect(`${l.code}: Elbaph page says how far the episodes have aired`, got === want.replace(/\s/g, ' ') && got.includes(String(site.last_episode)), got);
+    }
+    expect('no JS errors during the sharing/footer tests', errs.length === 0, errs.join('; '));
     await ctx.close();
   }
 

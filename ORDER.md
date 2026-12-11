@@ -166,7 +166,7 @@
 - [ ] **Grand Fleet Cover Story** · [read ↗](https://imgur.com/a/JwVkjEr)
 - [ ] **Episodes 878–889** (12 episodes)
 
-## 10. Wano Country (episodes 890–1086)
+## 10. Wano Country (episodes 890–1088)
 
 - [ ] **Episodes 890–894** (5 episodes)
   - ⚠ Skip opening 22 on episodes 892–894: Contains something some people consider a spoiler. Skip to be safe.
@@ -195,10 +195,11 @@
 - [ ] **Movie 15: Film Red**
 - [ ] **Germa Cover Story (Part 1)** · [read ↗](https://imgur.com/a/fHsYkqW)
   - Split into two parts on purpose. Reading it all at once spoils things, because parts of it only come into play later in the anime. Part 2 is not yet safe for anime viewers.
+- [ ] **Episodes 1087–1088** (2 episodes)
 
-## 11. Egghead (episodes 1087–1155)
+## 11. Egghead (episodes 1089–1155)
 
-- [ ] **Episodes 1087–1155** (69 episodes)
+- [ ] **Episodes 1089–1155** (67 episodes)
 
 ## 12. Elbaph (episodes 1156 – present)
 

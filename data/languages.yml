@@ -8,9 +8,10 @@
 #   code      short code, also the folder name in dist/ (dist/nl/ ...). English has no folder.
 #   native    the language's own name, shown in the menu
 #   html      the language code browsers use (<html lang="...">)
+#   locale    the language + country pair link previews (Facebook, WhatsApp...) expect, e.g. nl_NL
 #   fonts     optional: an extra Google Font family for scripts the main fonts lack
-- { code: en,  native: "English",    html: en }
-- { code: nl,  native: "Nederlands", html: nl }
-- { code: fil, native: "Filipino",   html: fil }
-- { code: fr,  native: "Français",   html: fr }
-- { code: ta,  native: "தமிழ்",       html: ta, fonts: "Noto+Serif+Tamil:wght@400;600;700" }
+- { code: en,  native: "English",    html: en,  locale: en_US }
+- { code: nl,  native: "Nederlands", html: nl,  locale: nl_NL }
+- { code: fil, native: "Filipino",   html: fil, locale: fil_PH }
+- { code: fr,  native: "Français",   html: fr,  locale: fr_FR }
+- { code: ta,  native: "தமிழ்",       html: ta,  locale: ta_IN, fonts: "Noto+Serif+Tamil:wght@400;600;700" }

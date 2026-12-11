@@ -5,8 +5,11 @@
 #   - each saga starts the episode after the previous one ends (no gaps, no overlaps)
 #   - the last saga ends at "present"
 #
-# Source for the ranges: a fan wiki's saga grouping. The Egghead start (1087) follows
-# your own list ("Watch 1087 - present"). Change `from` / `to` any time and rebuild.
+# Source for the ranges: a fan wiki's saga grouping for the older sagas. Wano Country ends at
+# episode 1088 and Egghead starts at 1089 (its premiere, 7 January 2024) - checked against
+# Wikipedia's season list and anime news sites in December 2026. Change `from` / `to` any
+# time and rebuild. (The WATCH ORDER in order.yml is separate: it still says "Watch 1087 - present",
+# because that is where your own list picks the main series back up after Film Red.)
 #
 # Fields
 #   id        short slug, also the page file name (east-blue -> east-blue.html)
@@ -84,14 +87,14 @@
 - id: wano
   name: Wano Country
   from: 890
-  to: 1086
+  to: 1088
   motif: gate
   night: true
   palette: { skyTop: "#1c2a5a", skyBottom: "#f4b7c4", seaTop: "#2d3f7a", seaBottom: "#0d1535", glow: "#ffe3ea" }
 
 - id: egghead
   name: Egghead
-  from: 1087
+  from: 1089
   to: 1155
   motif: egg
   night: true

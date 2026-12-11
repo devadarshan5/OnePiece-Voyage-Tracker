@@ -57,7 +57,8 @@ Titles of movies and specials need nothing. A step that is missing a translation
 ## Add a new language
 
 1. Add a line to `data/languages.yml` (the order is the order of the menu):
-   `- { code: de, native: "Deutsch", html: de }`
+   `- { code: de, native: "Deutsch", html: de, locale: de_DE }`
+   (`locale` is the language-and-country pair that link previews expect; the check complains if it is missing.)
 2. Copy `data/lang/en.yml` to `data/lang/de.yml` and translate it. You can do it in pieces; anything you leave out shows in English.
 3. For a script the main fonts do not have (Tamil, Hindi, Thai, ...), add `fonts:` with a Google Fonts family, like the Tamil line in `languages.yml`.
 4. `npm run build`, then `npm test`.
@@ -67,5 +68,7 @@ Nothing else needs to change: the menu, the folders, the page data and the check
 ## About the translations
 
 The Dutch, Filipino, French and Tamil texts were written by an AI, not by native speakers. They are meant to be good, but have someone who speaks the language read them before you share the site widely, **especially the Tamil**. The files are plain text, so fixing a sentence takes a minute (see "Fix a wrong word").
+
+Every page has a *Suggest a correction* link in the footer. A native speaker can use it to open a GitHub issue that already names the page and the language, and write what is wrong and what it should say. Or send them the file `data/lang/<code>.yml` (for example `ta.yml`) to read through.
 
 Tamil uses its own font (Noto Serif Tamil from Google Fonts), which needs an internet connection like the other fonts. Without a connection your computer's own Tamil font is used instead.

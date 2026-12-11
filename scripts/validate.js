@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, loadData, buildTimeline, compress, TYPES, SPOILER_LEVELS, GROUPS, MOTIFS } from './lib.js';
+import { ROOT, loadData, loadSite, buildTimeline, compress, TYPES, SPOILER_LEVELS, GROUPS, MOTIFS } from './lib.js';
 import { loadLanguages, openingKey } from './i18n.js';
 
 const errors = [];
@@ -38,6 +38,23 @@ sagas.forEach((s, i) => {
     err(`${at}: ${last ? 'the last saga must end at "present"' : '"to" must be a whole number >= "from"'}`);
   }
 });
+
+// ---- site.yml (address, version, last episode) ------------------------------------
+{
+  const at = 'site.yml';
+  let site = {};
+  try { site = loadSite(); } catch (e) { err(`${at}: cannot be read (${e.message})`); }
+  if (!/^https:\/\/[^\s/]+\/([^\s?#]*\/)?$/.test(site.url ?? '')) err(`${at}: url must be the full https address of the site and end with a slash, like https://name.github.io/Repo/`);
+  if (!/^https:\/\/github\.com\/[\w.-]+\/[\w.-]+$/.test(site.repo ?? '')) err(`${at}: repo must look like https://github.com/name/Repo (no slash at the end)`);
+  if (!/^\d+\.\d+\.\d+$/.test(site.version ?? '')) err('package.json: "version" must look like 1.2.0');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(site.data_updated ?? '') || Number.isNaN(Date.parse(site.data_updated))) err(`${at}: data_updated must be a real date written YYYY-MM-DD, like 2026-12-10`);
+  const finished = sagas.filter((s) => Number.isInteger(s.to));
+  const lastFinished = finished.length ? finished[finished.length - 1].to : 0;
+  if (!Number.isInteger(site.last_episode) || site.last_episode < lastFinished) err(`${at}: last_episode must be a whole number of at least ${lastFinished} (the last episode of the finished sagas)`);
+  if (!['airing', 'break'].includes(site.airing)) err(`${at}: airing must be "airing" or "break"`);
+  if (site.airing === 'break' && !(Number.isInteger(site.resume_year) && site.resume_year >= 2020 && site.resume_year <= 2100)) err(`${at}: airing is "break", so resume_year must be a year like 2027`);
+  if (site.data_updated && Date.parse(site.data_updated) > Date.now() + 36 * 3600 * 1000) note(`${at}: data_updated is in the future`);
+}
 
 // ---- per-entry checks ------------------------------------------------------
 const byId = new Map();
@@ -180,6 +197,7 @@ const coverage = [];
     codes.add(l.code);
     if (!l.native) err(`${at}: missing native name`);
     if (!l.html) err(`${at}: missing html language code`);
+    if (!/^[a-z]{2,3}_[A-Z]{2}$/.test(l.locale ?? '')) err(`${at}: locale must look like nl_NL (language, underscore, country)`);
     if (l.fonts != null && !/^[A-Za-z0-9+:;,.@]+$/.test(l.fonts)) err(`${at}: fonts must look like "Noto+Serif+Tamil:wght@400;700"`);
     if (!fs.existsSync(path.join(ROOT, 'data', 'lang', `${l.code}.yml`))) err(`${at}: data/lang/${l.code}.yml does not exist`);
   });

@@ -107,4 +107,8 @@ body::before {
 .panel { background: rgba(243, 231, 200, .045); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
 .panel h2 { font-size: 28px; margin-bottom: 8px; }
 
+.signature p { margin: 0; }
+.signature .sig-meta { margin-top: 10px; font-size: 14px; }
+.signature .sig-meta a { color: rgba(244, 200, 96, .8); text-underline-offset: 3px; margin-left: 10px; white-space: nowrap; }
+.signature .sig-meta a:hover { color: var(--brass-hi); }
 .signature { position: relative; z-index: 2; max-width: 980px; margin: 56px auto 0; padding: 0 22px 48px; text-align: center; font-size: 15px; color: rgba(243, 231, 200, .45); }

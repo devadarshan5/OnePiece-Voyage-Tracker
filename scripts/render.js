@@ -16,6 +16,67 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 export const dirOf = (code) => (code === 'en' ? '' : `${code}/`);
 export const dataFile = (code) => (code === 'en' ? 'data.js' : `data.${code}.js`);
 
+/** The full web address of a page (used by link previews and search engines). The home page is the folder itself. */
+export const pageUrl = (site, code, file) => `${site.url}${dirOf(code)}${file === 'index.html' ? '' : file}`;
+/** The picture shown when the link is shared (Discord, WhatsApp, X ...). */
+export const SOCIAL_IMAGE = { file: 'og.jpg', type: 'image/jpeg', width: 1200, height: 630 };
+
+/** The prefilled GitHub issue behind "Suggest a correction". Written in English, for the person who maintains the guide. */
+export function correctionUrl(site, I, langs, file, pageLabel) {
+  const abs = pageUrl(site, I.code, file);
+  const title = `Correction (${I.code}): ${pageLabel}`;
+  const body = [
+    `**Page:** ${abs}`,
+    `**Language:** ${I.meta.native} (${I.code})`,
+    '',
+    '**What is wrong?**',
+    '(Write what you saw. A screenshot or the exact words help.)',
+    '',
+    '**What should it say instead?**',
+    '',
+  ].join('\n');
+  return `${site.repo}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+/** Everything in <head> that is about icons, link previews and search engines. */
+function shareTags({ I, langs, file, title, description, site }) {
+  const base = I.isEnglish ? '' : '../';
+  const url = pageUrl(site, I.code, file);
+  const image = `${site.url}assets/${SOCIAL_IMAGE.file}`;
+  const alternates = langs.map((l) => `<link rel="alternate" hreflang="${esc(l.html)}" href="${esc(pageUrl(site, l.code, file))}">`);
+  alternates.push(`<link rel="alternate" hreflang="x-default" href="${esc(pageUrl(site, 'en', file))}">`);
+  const otherLocales = langs.filter((l) => l.code !== I.code && l.locale).map((l) => `<meta property="og:locale:alternate" content="${esc(l.locale)}">`);
+  return `<link rel="icon" type="image/png" sizes="32x32" href="${base}assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="${base}assets/icon-192.png">
+<link rel="apple-touch-icon" href="${base}assets/apple-touch-icon.png">
+<link rel="canonical" href="${esc(url)}">
+${alternates.join('\n')}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(I.t('title_home'))}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:locale" content="${esc(I.meta.locale ?? I.meta.html)}">
+${otherLocales.join('\n')}
+<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:type" content="${SOCIAL_IMAGE.type}">
+<meta property="og:image:width" content="${SOCIAL_IMAGE.width}">
+<meta property="og:image:height" content="${SOCIAL_IMAGE.height}">
+<meta property="og:image:alt" content="${esc(I.t('og_image_alt'))}">
+<meta name="twitter:card" content="summary_large_image">`;
+}
+
+/** "Version 1.1.0 · Updated 10 December 2026 · Covers episodes up to 1180" and the correction link. */
+function footerHTML({ I, langs, file, pageLabel, site }) {
+  const date = new Intl.DateTimeFormat(I.meta.html, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${site.data_updated}T00:00:00Z`));
+  const meta = I.t('footer_meta', { version: site.version, date, episode: site.last_episode });
+  const fix = correctionUrl(site, I, langs, file, pageLabel);
+  return `<footer class="signature">
+  <p>${esc(I.t('footer'))}</p>
+  <p class="sig-meta"><span>${esc(meta)}</span> <a class="fix-link" href="${esc(fix)}" target="_blank" rel="noopener noreferrer">${esc(I.t('suggest_fix'))}</a></p>
+</footer>`;
+}
+
 // -------------------------------------------------------------------------
 // 1. THE FRAME SHARED BY EVERY PAGE (head, top bar, drawer, scripts)
 // -------------------------------------------------------------------------
@@ -39,7 +100,7 @@ function langMenu(I, langs, file) {
   return `<details class="lang" id="langMenu"><summary class="tb-btn" aria-label="${esc(I.t('lang_menu_title'))}" title="${esc(I.t('nav_language'))}">${ICON.globe}<span class="lbl">${esc(I.meta.native)}</span></summary><ul class="lang-menu">${items}</ul></details>`;
 }
 
-function layout({ I, langs, file, title, description, bodyAttrs, main, model }) {
+function layout({ I, langs, file, title, description, pageLabel, bodyAttrs, main, model }) {
   const base = I.isEnglish ? '' : '../';
   const extraFont = I.meta.fonts ? `&family=${I.meta.fonts}` : ''; // e.g. Tamil needs its own font
   return `<!doctype html>
@@ -50,6 +111,7 @@ function layout({ I, langs, file, title, description, bodyAttrs, main, model }) 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="theme-color" content="#07131f">
+${shareTags({ I, langs, file, title, description, site: model.site })}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Pirata+One${extraFont}&display=swap" rel="stylesheet">
@@ -71,7 +133,7 @@ function layout({ I, langs, file, title, description, bodyAttrs, main, model }) 
 
 ${main}
 
-<footer class="signature">${esc(I.t('footer'))}</footer>
+${footerHTML({ I, langs, file, pageLabel, site: model.site })}
 
 <div class="drawer-scrim" id="drawerScrim" hidden></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="${esc(I.t('nav_label'))}" tabindex="-1">
@@ -166,6 +228,7 @@ export function renderIndex(model, I, langs) {
     I, langs, file: 'index.html',
     title: I.t('title_home'),
     description: I.t('meta_home'),
+    pageLabel: 'home page',
     bodyAttrs: 'class="page-home" data-page="home"',
     main, model,
   });
@@ -184,6 +247,11 @@ function link(model, I, page, id) {
   return t ? `<a href="${model.hrefTo(page.id, id)}">${esc(I.title(t))}</a>` : '';
 }
 
+/** "Episodes up to 1180 have aired so far. The anime is on a break ..." (from data/site.yml) */
+function airingText(site, I) {
+  return I.t(site.airing === 'break' ? 'airing_break' : 'airing_on', { last: site.last_episode, year: site.resume_year });
+}
+
 function stepHTML(model, I, page, it) {
   const cat = categoryOf(it);
   const kind = it.kind === 'run' ? 'run' : it.type;
@@ -196,6 +264,7 @@ function stepHTML(model, I, page, it) {
     body = `<div class="top"><div><div class="tags"><span class="tag">${esc(I.t('tag_episodes'))}</span></div><h3>${esc(I.title(it))}</h3>${it.count ? `<div class="sub">${esc(I.tn('count_episodes', it.count))}</div>` : ''}</div>
       <label class="chk"><input type="checkbox" data-done="${esc(it.id)}"> ${esc(it.to === 'present' ? I.t('caught_up') : I.t('watched_through', { n: it.to }))}</label></div>
       ${notes ? `<p class="n">${esc(notes)}</p>` : ''}
+      ${it.to === 'present' ? `<p class="n airing">${esc(airingText(model.site, I))}</p>` : ''}
       ${(it.openings ?? []).map((o) => warnBanner(I, o)).join('')}`;
   } else if (isSkip(it)) {
     body = `<div class="tags"><span class="tag">${esc(I.t('tag_skip'))}</span></div><h3>${esc(I.title(it))}</h3>
@@ -325,6 +394,7 @@ ${voyageHTML(model, I, page)}
     I, langs, file: page.file,
     title: I.t('title_saga', { name: page.name }),
     description: I.t('meta_saga', { name: page.name, range: I.rangeText(page.from, page.to) }),
+    pageLabel: page.name,
     bodyAttrs: `class="page-saga" data-page="saga" data-saga="${page.id}" data-saga-index="${page.index}"`,
     main, model,
   });

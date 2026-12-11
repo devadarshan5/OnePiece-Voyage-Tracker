@@ -8,11 +8,13 @@
 //   - every external link is https (cover stories open in a new tab with rel="noopener")
 //   - the language menu links to the same page in every language
 //   - <html lang> and the data file match the language of the folder
+//   - the tab icons exist, and every page has its link-preview tags, canonical address, the absolute
+//     hreflang links for all languages, and a "Suggest a correction" link for that page
 // and the links hidden inside each language's assets/data*.js (the drawer's saga and warning links).
 // =========================================================================
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT } from './lib.js';
+import { ROOT, loadSite } from './lib.js';
 import { loadLanguages } from './i18n.js';
 
 const dist = path.join(ROOT, 'dist');
@@ -24,6 +26,9 @@ const dataOf = (code) => (code === 'en' ? 'data.js' : `data.${code}.js`);
 
 const problems = [];
 let checked = 0;
+const site = loadSite();
+const absUrl = (code, file) => `${site.url}${dirOf(code)}${file === 'index.html' ? '' : file}`;
+const decode = (h) => h.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
 // every page, keyed by its path inside dist/ ("nl/wano.html")
 const text = {};
@@ -64,11 +69,38 @@ for (const [p, html] of Object.entries(text)) {
   if (!new RegExp(`data-lang="${l.code}"`).test(html)) problems.push(`${p}: body is missing data-lang="${l.code}"`);
   if (!html.includes(`assets/${dataOf(l.code)}"`)) problems.push(`${p}: does not load assets/${dataOf(l.code)}`);
   const file = path.posix.basename(p);
+
+  // search engines and link previews
+  const meta = (attr, name) => decode(new RegExp(`<meta ${attr}="${name}" content="([^"]*)"`).exec(html)?.[1] ?? '');
+  const here = absUrl(l.code, file);
+  if (!html.includes(`<link rel="canonical" href="${here}">`)) problems.push(`${p}: canonical link should be ${here}`);
+  for (const other of [...langs.map((x) => [x.html, x.code]), ['x-default', 'en']]) {
+    if (!html.includes(`<link rel="alternate" hreflang="${other[0]}" href="${absUrl(other[1], file)}">`)) problems.push(`${p}: missing hreflang "${other[0]}" -> ${absUrl(other[1], file)}`);
+  }
+  if (meta('property', 'og:url') !== here) problems.push(`${p}: og:url should be ${here}`);
+  for (const k of ['og:title', 'og:description', 'og:image', 'og:image:alt', 'og:locale']) if (!meta('property', k)) problems.push(`${p}: missing ${k}`);
+  if (meta('name', 'twitter:card') !== 'summary_large_image') problems.push(`${p}: missing twitter:card summary_large_image`);
+  const og = meta('property', 'og:image');
+  if (!og.startsWith(site.url)) problems.push(`${p}: og:image must start with ${site.url}`);
+  else if (!fs.existsSync(path.join(dist, og.slice(site.url.length)))) problems.push(`${p}: og:image file ${og.slice(site.url.length)} is missing`);
+  const fix = /class="fix-link" href="([^"]+)"/.exec(html)?.[1];
+  if (!fix) problems.push(`${p}: no "Suggest a correction" link`);
+  else {
+    const q = new URL(decode(fix));
+    if (`${q.origin}${q.pathname}` !== `${site.repo}/issues/new`) problems.push(`${p}: correction link should open ${site.repo}/issues/new`);
+    if (!(q.searchParams.get('body') ?? '').includes(here)) problems.push(`${p}: correction link does not mention this page (${here})`);
+  }
+  if (!html.includes(`${site.version}`) || !/class="sig-meta"/.test(html)) problems.push(`${p}: footer is missing the version line`);
+
   for (const other of langs) {
     const href = other.code === l.code ? file : `${l.code === 'en' ? '' : '../'}${dirOf(other.code)}${file}`;
     if (!html.includes(`href="${href}" lang="${other.html}"`)) problems.push(`${p}: language menu has no link "${href}" for ${other.code}`);
   }
 }
+
+// the link-preview picture must be small enough for WhatsApp (about 300 KB)
+const ogFile = path.join(dist, 'assets', 'og.jpg');
+if (fs.existsSync(ogFile) && fs.statSync(ogFile).size > 300 * 1024) problems.push(`assets/og.jpg is ${Math.round(fs.statSync(ogFile).size / 1024)} KB; keep it under 300 KB so WhatsApp shows it`);
 
 // each language's data file: its links, and every step on exactly one saga page
 let stepCount = 0;

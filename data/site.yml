@@ -1,0 +1,23 @@
+# Facts about the website itself (not about the guide's order). Used for the footer, the link
+# previews, the "Suggest a correction" button and the language links search engines read.
+# `npm run validate` checks every line here.
+
+# The public address of the site. Must end with a slash.
+url: "https://devadarshan5.github.io/OnePiece-Voyage-Tracker/"
+
+# The GitHub repository. "Suggest a correction" opens a ready-to-fill issue here.
+repo: "https://github.com/devadarshan5/OnePiece-Voyage-Tracker"
+
+# ---- update these three lines when you refresh the guide (docs/UPDATING.md has the steps) ----
+
+# The day you last checked / changed the guide. Shown in the footer. Format: YYYY-MM-DD
+data_updated: "2026-12-10"
+
+# The newest episode that has been released so far. Shown in the footer and on the last saga's page.
+last_episode: 1180
+
+# Is the anime currently airing new episodes?
+#   airing   new episodes keep coming out
+#   break    the studio is on a break. Also set `resume_year` (shown as "expected to start in <year>")
+airing: break
+resume_year: 2027

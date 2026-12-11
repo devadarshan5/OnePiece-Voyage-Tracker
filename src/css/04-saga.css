@@ -61,6 +61,7 @@ ol.voyage { list-style: none; }
 .card h3 { font-size: 27px; color: var(--ink); line-height: 1.12; }
 .card .top { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
 .card .sub { font-size: 16px; color: var(--ink-soft); }
+.card .n.airing { font-style: italic; }
 .card .n { margin-top: 4px; font-size: 18px; line-height: 1.4; color: var(--ink-soft); }
 .card a { color: #7a3a00; }
 .k-skip .card { background: rgba(243, 231, 200, .08); color: var(--parch); border-left-style: dashed; border: 1px dashed rgba(243, 231, 200, .35); border-left: 6px dashed var(--c); box-shadow: none; }

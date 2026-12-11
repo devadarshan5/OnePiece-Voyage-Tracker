@@ -46,6 +46,15 @@ export function loadData() {
   return { order: read('order.yml'), openings: read('openings.yml'), sagas: read('sagas.yml') };
 }
 
+/** data/site.yml (address, repository, last episode, ...) plus the version number from package.json. */
+export function loadSite() {
+  const site = yaml.load(fs.readFileSync(path.join(ROOT, 'data', 'site.yml'), 'utf8')) ?? {};
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  // an unquoted date in YAML (2026-12-10) is read as a real date; keep it as plain text
+  if (site.data_updated instanceof Date) site.data_updated = site.data_updated.toISOString().slice(0, 10);
+  return { ...site, version: pkg.version };
+}
+
 // -------------------------------------------------------------------------
 // 2. SMALL HELPERS
 // -------------------------------------------------------------------------
@@ -224,5 +233,5 @@ export function buildModel() {
   const runContaining = (n) =>
     items.find((it) => it.kind === 'run' && it.from <= n && (it.to === 'present' || it.to >= n));
 
-  return { order, openings, sagas, items, errors, byId, sagaIdx, pages, warnings, hrefTo, runContaining };
+  return { order, openings, sagas, site: loadSite(), items, errors, byId, sagaIdx, pages, warnings, hrefTo, runContaining };
 }
