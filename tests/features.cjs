@@ -374,9 +374,14 @@ const openSettings = async (page) => {
     await page.keyboard.press(']');
     await page.waitForURL(new RegExp(D.sagas[idx + 1].file), { timeout: 5000 }).catch(() => {});
     expect('"]" opens the next saga', page.url().includes(D.sagas[idx + 1].file), page.url());
+    await page.waitForLoadState('load');
+    await page.waitForFunction(() => window.OPG && document.readyState === 'complete');
+    await wait(page, 700); // a slow computer needs a moment to start the page's scripts
     await page.keyboard.press('[');
     await page.waitForURL(new RegExp(D.sagas[idx].file), { timeout: 5000 }).catch(() => {});
     expect('"[" opens the previous saga', page.url().includes(D.sagas[idx].file), page.url());
+    await page.waitForLoadState('load');
+    await wait(page, 700);
     await page.keyboard.press('h');
     await page.waitForURL(/index\.html#chart/, { timeout: 5000 }).catch(() => {});
     expect('"h" goes to the chart on the home page', /index\.html#chart/.test(page.url()), page.url());
