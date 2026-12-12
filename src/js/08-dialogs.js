@@ -28,6 +28,8 @@
     box.hidden = true;
     scrim.hidden = true;
     openBox = null;
+    // let go of the cursor at once: a hidden box can keep it for a moment, and the keyboard shortcuts ignore keys while you are 'typing'
+    if (box.contains(document.activeElement) && document.activeElement.blur) document.activeElement.blur();
     if (asking) { var done = asking; asking = null; done(null); }
     if (!keepFocus && lastFocus && lastFocus.focus) lastFocus.focus();
     OPG.emit('modalclosed', box.id);

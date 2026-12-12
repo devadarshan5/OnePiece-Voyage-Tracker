@@ -277,14 +277,17 @@ const openSettings = async (page) => {
     const hit = (n) => D.steps.find((s) => s.kind === 'run' && n >= s.from && (s.to === 'present' || n <= s.to));
     for (const q of ['episode 800', '800', 'ep 800', 'Episode 800']) {
       await page.keyboard.press('Control+k');
+      await page.waitForSelector('#searchInput', { state: 'visible', timeout: 5000 });
       await page.fill('#searchInput', q);
       const first = await page.locator('.sr-title >> nth=0').innerText();
       expect(`search "${q}" finds the block holding episode 800`, first === hit(800).label, `${first} vs ${hit(800).label}`);
       expect(`search "${q}" says why`, /800/.test(await page.locator('.sr-sub >> nth=0').innerText()));
       await page.keyboard.press('Escape');
+      await page.waitForSelector('#searchInput', { state: 'hidden', timeout: 5000 });
     }
     // search from the saga page where the step lives scrolls instead of reloading
     await page.keyboard.press('/');
+    await page.waitForSelector('#searchInput', { state: 'visible', timeout: 5000 });
     await page.fill('#searchInput', 'episode 800');
     const dest = hit(800);
     if (D.sagas[dest.saga].id === (await page.getAttribute('body', 'data-saga'))) {
@@ -296,6 +299,7 @@ const openSettings = async (page) => {
     }
     // fog: unreached saga names are not searchable by name
     await page.keyboard.press('/');
+    await page.waitForSelector('#searchInput', { state: 'visible', timeout: 5000 });
     const fogged = D.sagas[8].name;
     await page.fill('#searchInput', fogged);
     const sagaHits = await page.locator('.sr-sub', { hasText: D.ui.search_saga_hit }).count();
@@ -316,6 +320,7 @@ const openSettings = async (page) => {
     // another language: the numbers and the accents work in French
     const fr = await open('fr/index.html');
     await fr.page.keyboard.press('/');
+    await fr.page.waitForSelector('#searchInput', { state: 'visible', timeout: 5000 });
     await fr.page.fill('#searchInput', 'episode 520');
     expect('French: "episode 520" (without accent) finds the Fish-Man Island block', /517/.test(await fr.page.locator('.sr-title >> nth=0').innerText()));
     await fr.page.fill('#searchInput', 'épisode 520');
