@@ -14,6 +14,12 @@
       var clear = OPG.isRevealed(idx);
       el.classList.toggle('fogged', !clear);
       if (!clear) el.setAttribute('aria-disabled', 'true'); else el.removeAttribute('aria-disabled');
+      // screen readers hear that the name is hidden on purpose (sighted visitors see the fog)
+      var note = OPG.$('.fog-note', el);
+      if (!clear) {
+        if (!note) { note = document.createElement('span'); note.className = 'visually-hidden fog-note'; el.appendChild(note); }
+        note.textContent = ' ' + OPG.t('fog_sr');
+      } else if (note) note.remove();
       OPG.$$('[data-fog-label]', el).forEach(function (l) {
         l.textContent = clear ? l.getAttribute('data-real') : OPG.t(l.classList.contains('dr-range') || l.classList.contains('range') ? 'fog_range' : 'fog_name');
       });

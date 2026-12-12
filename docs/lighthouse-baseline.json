@@ -1,0 +1,48 @@
+{
+  "measured": "2026-12-12",
+  "version": "1.2.0",
+  "tool": "Lighthouse 12.8.2",
+  "how": "built site served locally at its real address; see docs/LIGHTHOUSE.md",
+  "pages": {
+    "home-mobile": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcp": "1.1 s",
+      "lcp": "1.7 s",
+      "tbt": "80 ms",
+      "cls": "0.003"
+    },
+    "saga-mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcp": "1.0 s",
+      "lcp": "1.8 s",
+      "tbt": "30 ms",
+      "cls": "0"
+    },
+    "print-mobile": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcp": "1.0 s",
+      "lcp": "1.6 s",
+      "tbt": "70 ms",
+      "cls": "0"
+    },
+    "home-desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 96,
+      "seo": 100,
+      "fcp": "0.3 s",
+      "lcp": "0.5 s",
+      "tbt": "0 ms",
+      "cls": "0.005"
+    }
+  }
+}

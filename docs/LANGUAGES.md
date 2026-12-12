@@ -9,14 +9,14 @@ dist/nl/index.html, dist/nl/wano.html ...  Dutch
 dist/fil/...   dist/fr/...   dist/ta/...   Filipino, French, Tamil
 ```
 
-The globe button in the top bar switches language. It keeps you on the same page and at the same step, and the site remembers your choice: next time you open the English home page it takes you straight to your language. Choosing English again turns that off.
+On a **first visit** the site looks at the language set in the visitor's browser and opens the matching version if the guide speaks it (otherwise English). The globe button in the top bar switches language. It keeps you on the same page and at the same step, and the site remembers your choice: next time you open the English home page it takes you straight to your language. Choosing English again turns that off. A choice made with the globe button always wins over the browser's language.
 
 ## Where the words live
 
 | What | Where |
 |---|---|
 | The list of languages (name, folder, font) | `data/languages.yml` |
-| Buttons, labels, messages (about 130 short texts) | `data/lang/<code>.yml`, under `ui:` |
+| Buttons, labels, messages (about 210 short texts) | `data/lang/<code>.yml`, under `ui:` |
 | Notes, spoiler notes and generic titles of the guide itself | the same file, under `steps:` |
 | Opening warnings ("Major spoiler...") | the same file, under `openings:` |
 | The English originals | `data/lang/en.yml` (buttons), `data/order.yml` and `data/openings.yml` (the guide) |
@@ -52,7 +52,7 @@ steps:
     spoiler_note: "..." # only if the English has one
 ```
 
-Titles of movies and specials need nothing. A step that is missing a translation simply shows its English text, and `npm run validate` prints how complete each language is, for example `fr: 130/130 interface texts, 41/41 step texts, 5/5 opening notes`.
+Titles of movies and specials need nothing. A step that is missing a translation simply shows its English text, and `npm run validate` prints how complete each language is, for example `fr: 209/209 interface texts, 41/41 step texts, 5/5 opening notes`.
 
 ## Add a new language
 
@@ -61,7 +61,7 @@ Titles of movies and specials need nothing. A step that is missing a translation
    (`locale` is the language-and-country pair that link previews expect; the check complains if it is missing.)
 2. Copy `data/lang/en.yml` to `data/lang/de.yml` and translate it. You can do it in pieces; anything you leave out shows in English.
 3. For a script the main fonts do not have (Tamil, Hindi, Thai, ...), add `fonts:` with a Google Fonts family, like the Tamil line in `languages.yml`.
-4. `npm run build`, then `npm test`.
+4. `npm run build`, then `npm test`. (The browser language is matched by its first letters, so `de-AT` finds `de` by itself; Tagalog browsers `tl` get the Filipino version.)
 
 Nothing else needs to change: the menu, the folders, the page data and the checks are all generated from the list.
 

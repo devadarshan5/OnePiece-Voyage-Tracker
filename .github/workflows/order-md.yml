@@ -1,0 +1,49 @@
+name: Refresh ORDER.md
+
+# ORDER.md is the plain-text copy of the whole guide. This keeps it in step with the data automatically:
+# whenever the data (or the code that writes it) changes on main, it is regenerated and committed by a bot.
+# Because the bot makes a commit, run "git pull" on your computer before your next push.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/**'
+      - 'scripts/build-readme.js'
+      - 'scripts/lib.js'
+      - 'scripts/i18n.js'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: order-md
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+      - run: npm run build:readme
+      - name: Commit ORDER.md if it changed
+        run: |
+          if git diff --quiet -- ORDER.md; then
+            echo "ORDER.md is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ORDER.md
+          git commit -m "Refresh ORDER.md from the data [skip ci]"
+          # If main is protected (see docs/UPDATING.md) or you pushed again a moment ago, the push can be refused.
+          # That is not an emergency: "npm run build" on your computer rewrites ORDER.md too. So only warn.
+          git push || echo "::warning::Could not save the refreshed ORDER.md. Run npm run build on your computer and commit ORDER.md yourself."

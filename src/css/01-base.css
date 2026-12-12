@@ -2,47 +2,104 @@
    1. TOKENS - every colour and font lives here. Change a value, rebuild, done.
    ======================================================================= */
 :root {
+  /* brand colours that never change with the theme */
   --night: #07131f;
   --deep: #0c2236;
   --sea: #14405e;
   --parch: #f3e7c8;
-  --parch-d: #dccb9d;
   --ink: #241a0d;
   --ink-soft: #5a4a30;
-  --brass: #d9a441;
-  --brass-hi: #f4c860;
+  --brass-hi: #f4c860;   /* bright gold: for things that sit on dark art (banner emblem, gold button) */
   --coral: #e2574c;
+
+  /* ---- THEME COLOURS: dark (the default). The light theme overrides these further down. ---- */
+  --bg: #07131f;               /* page background */
+  --bg-top: #0a1b2c;           /* top of the page gradient */
+  --glow-1: rgba(244, 200, 96, .12);
+  --glow-2: rgba(226, 87, 76, .10);
+  --text: #f3e7c8;             /* normal text */
+  --h1: #dccb9d;               /* big title on the home page */
+  --h1-shadow: 0 3px 0 #7b1d17, 0 6px 0 #0a1a2a, 0 0 30px rgba(244, 200, 96, .25);
+  --fg-rgb: 243, 231, 200;     /* the text colour as numbers, so we can make see-through versions */
+  --accent: #f4c860;           /* gold links, headings and highlights */
+  --accent-2: #d9a441;         /* darker gold (compass) */
+  --accent-rgb: 244, 200, 96;
   --foam: #8fd3e8;
   --muted: rgba(243, 231, 200, .72);
+  --faint: rgba(243, 231, 200, .62);
   --line: rgba(243, 231, 200, .14);
+  --surface-solid: #0b1d30;    /* island cards */
+  --strip-bg: rgba(7, 19, 31, .9);
+  --drawer-bg: linear-gradient(180deg, #0e2740, #081826);
+  --toast-bg: #f3e7c8;
+  --toast-fg: #241a0d;
+  --card-1: #f6ebce;           /* the parchment of a step card */
+  --card-2: #f3e7c8;
+  --sev-moderate: #ff9a6a;
+  --sev-major: #ff6b66;
+  --skip-tag: #b9c2cf;
+  --skip-tag-line: #7d8794;
+  --badge-bg: #c43d33;         /* the red number on the Warnings button */
 
   /* step-type colours (dark enough to read on parchment) */
   --c-eps: #1d6a8f;
   --c-movie: #b3362c;
-  --c-spec: #96660a;
+  --c-spec: #855a07;
   --c-cover: #a03a74;
   --c-extra: #6a45a8;
   --c-skip: #5b6470;
-  --c-rewatch: #2a7a4b;
+  --c-rewatch: #256f46;
 
   /* 'Noto Serif Tamil' is only downloaded on the Tamil pages; it covers letters the other two fonts lack */
   --font-head: 'Pirata One', 'Noto Serif Tamil', 'Palatino Linotype', Georgia, serif;
   --font-body: 'Crimson Pro', 'Noto Serif Tamil', Georgia, 'Times New Roman', serif;
+  color-scheme: dark;
+}
+
+/* ---- LIGHT THEME: switched on by <html data-theme="light"> (the Settings drawer sets it) ---- */
+:root[data-theme="light"] {
+  --bg: #f6efdd;
+  --bg-top: #fbf6e8;
+  --glow-1: rgba(217, 164, 65, .16);
+  --glow-2: rgba(226, 87, 76, .06);
+  --text: #1d2a38;
+  --h1: #1d2a38;
+  --h1-shadow: 0 3px 0 rgba(226, 87, 76, .35), 0 0 30px rgba(217, 164, 65, .25);
+  --fg-rgb: 29, 42, 56;
+  --accent: #8a5a00;
+  --accent-2: #a8730a;
+  --accent-rgb: 138, 90, 0;
+  --foam: #1d6a8f;
+  --muted: rgba(29, 42, 56, .78);
+  --faint: rgba(29, 42, 56, .68);
+  --line: rgba(29, 42, 56, .17);
+  --surface-solid: #fffaf0;
+  --strip-bg: rgba(246, 239, 221, .94);
+  --drawer-bg: linear-gradient(180deg, #fffaf0, #f1e8cf);
+  --toast-bg: #1d2a38;
+  --toast-fg: #f6efdd;
+  --card-1: #fffdf6;
+  --card-2: #fbf4df;
+  --sev-moderate: #a2420f;
+  --sev-major: #b3231d;
+  --skip-tag: #4a5563;
+  --skip-tag-line: #7d8794;
+  color-scheme: light;
 }
 
 /* =======================================================================
    2. BASE
    ======================================================================= */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { background: var(--night); }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+html, body { background: var(--bg); }
+html:not([data-motion="reduce"]) { scroll-behavior: smooth; }
 body {
-  font-family: var(--font-body); font-size: 19px; line-height: 1.5; color: var(--parch);
+  font-family: var(--font-body); font-size: 19px; line-height: 1.5; color: var(--text);
   min-height: 100svh; overflow-x: hidden; position: relative;
 }
-a { color: var(--brass-hi); }
+a { color: var(--accent); }
 img, svg { display: block; max-width: 100%; }
-:focus-visible { outline: 2px solid var(--brass-hi); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [hidden] { display: none !important; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { position: relative; z-index: 2; max-width: 980px; margin: 0 auto; padding: 0 22px; }
@@ -54,9 +111,9 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1.1; 
 body::before {
   content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% -10%, rgba(244, 200, 96, .12), transparent 55%),
-    radial-gradient(ellipse at 50% 110%, rgba(226, 87, 76, .10), transparent 60%),
-    linear-gradient(180deg, #0a1b2c 0%, var(--night) 60%);
+    radial-gradient(ellipse at 50% -10%, var(--glow-1), transparent 55%),
+    radial-gradient(ellipse at 50% 110%, var(--glow-2), transparent 60%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg) 60%);
 }
 .grain {
   position: fixed; inset: -50%; width: 200%; height: 200%; z-index: 1; pointer-events: none; opacity: .05;
@@ -77,18 +134,18 @@ body::before {
   position: relative; z-index: 6; display: flex; align-items: center; justify-content: space-between;
   gap: 14px; max-width: 980px; margin: 0 auto; padding: 22px 22px 0;
 }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--parch); font-family: var(--font-head); font-size: 24px; letter-spacing: .02em; }
-.brand b { color: var(--brass-hi); font-weight: 400; }
-.brand svg { width: 30px; height: 30px; flex: none; color: var(--brass-hi); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--font-head); font-size: 24px; letter-spacing: .02em; }
+.brand b { color: var(--accent); font-weight: 400; }
+.brand svg { width: 30px; height: 30px; flex: none; color: var(--accent); }
 .top-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .tb-btn {
   display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font: inherit; font-size: 16px;
-  color: var(--parch); background: rgba(243, 231, 200, .06); border: 1px solid var(--line); border-radius: 999px;
+  color: var(--text); background: rgba(var(--fg-rgb), .06); border: 1px solid var(--line); border-radius: 999px;
   padding: 6px 14px; transition: border-color .2s, background .2s, color .2s;
 }
-.tb-btn:hover { border-color: rgba(244, 200, 96, .6); background: rgba(244, 200, 96, .09); color: var(--brass-hi); }
+.tb-btn:hover { border-color: rgba(var(--accent-rgb), .6); background: rgba(var(--accent-rgb), .09); color: var(--accent); }
 .tb-btn svg { width: 17px; height: 17px; flex: none; }
-.tb-btn .count { font-size: 13px; background: var(--coral); color: #fff; border-radius: 999px; padding: 0 7px; line-height: 19px; }
+.tb-btn .count { font-size: 13px; background: var(--badge-bg); color: #fff; border-radius: 999px; padding: 0 7px; line-height: 19px; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 10px; text-decoration: none; cursor: pointer; font-family: var(--font-head);
@@ -99,16 +156,16 @@ body::before {
 .btn:hover svg { transform: translateX(4px); }
 .btn-primary { color: var(--night); background: var(--brass-hi); box-shadow: 0 10px 26px rgba(244, 200, 96, .25); }
 .btn-primary:hover { transform: translateY(-3px); background: #ffd978; box-shadow: 0 16px 34px rgba(244, 200, 96, .4); }
-.btn-ghost { color: var(--parch); border-color: rgba(243, 231, 200, .32); background: transparent; }
-.btn-ghost:hover { border-color: var(--brass-hi); color: var(--brass-hi); background: rgba(244, 200, 96, .07); }
+.btn-ghost { color: var(--text); border-color: rgba(var(--fg-rgb), .32); background: transparent; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(var(--accent-rgb), .07); }
 .btn-sm { font-size: 18px; padding: 6px 16px; }
-.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--brass-hi); text-decoration: underline; cursor: pointer; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 
-.panel { background: rgba(243, 231, 200, .045); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.panel { background: rgba(var(--fg-rgb), .045); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
 .panel h2 { font-size: 28px; margin-bottom: 8px; }
 
 .signature p { margin: 0; }
 .signature .sig-meta { margin-top: 10px; font-size: 14px; }
-.signature .sig-meta a { color: rgba(244, 200, 96, .8); text-underline-offset: 3px; margin-left: 10px; white-space: nowrap; }
-.signature .sig-meta a:hover { color: var(--brass-hi); }
-.signature { position: relative; z-index: 2; max-width: 980px; margin: 56px auto 0; padding: 0 22px 48px; text-align: center; font-size: 15px; color: rgba(243, 231, 200, .45); }
+.signature .sig-meta a { color: var(--accent); text-underline-offset: 3px; margin-left: 10px; white-space: nowrap; }
+.signature .sig-meta a:hover { color: var(--accent); }
+.signature { position: relative; z-index: 2; max-width: 980px; margin: 56px auto 0; padding: 0 22px 48px; text-align: center; font-size: 15px; color: var(--faint); }

@@ -60,13 +60,15 @@ To add a whole new saga (for example when a new arc starts), add an entry at the
 
 ## When new episodes come out
 
-Three small edits, then `npm run build`:
+You do not have to watch for them: **every Monday** a job checks the public episode lists and, when a newer episode has aired than the one in `last_episode`, opens an issue on GitHub titled like *"Episode 1157 aired, update the guide?"* (you get an email). It only tells you; it never changes the guide. Then make these small edits and run `npm run build`:
 
 1. `data/site.yml`: set `last_episode` to the newest released episode, set `data_updated` to today (`YYYY-MM-DD`), and set `airing` to `airing` or `break` (with `resume_year` when it is a break). The footer and the note on the newest saga's page change by themselves, in all five languages.
-2. `package.json`: raise `"version"` a little (for example `1.1.0` to `1.1.1`). It is shown in the footer.
-3. Nothing else is needed for the guide itself: the last block "Episodes 1156 – present" has no end number, so it already includes the new episodes.
+2. `package.json`: raise `"version"` a little (for example `1.2.0` to `1.2.1`) and add a line under a new heading in `CHANGELOG.md` ("Episodes up to 1157"). The version is shown in the footer.
+3. Nothing else is needed for the guide itself: the last block "Episodes 1156 – present" has no end number, so it already includes the new episodes. Close the issue when you have pushed.
 
-When a new arc starts, also add a saga (see below). When the site's web address changes (for example a new repository name), change `url` and `repo` in `data/site.yml`; the link previews and language links for search engines follow.
+The check reads the list pages named under `episode_sources` in `data/site.yml` (one page per season). When Wikipedia starts a page for a new season, add its address there. The check ignores a page that doesn't exist yet and only fails when none of them can be read, so you will get a "failed" email rather than silence if Wikipedia changes its layout. To try it by hand: Actions tab → *Check for new episodes* → *Run workflow* (tick *Only look and report* to see the result without creating an issue). Locally: `npm run check:episodes`.
+
+When a new arc starts, also add a saga (see above). When the site's web address changes (for example a new repository name), change `url` and `repo` in `data/site.yml`; the link previews and language links for search engines follow.
 
 ## Corrections from visitors
 
@@ -79,10 +81,10 @@ The site speaks English, Dutch, Filipino, French and Tamil. When you add a step 
 ## Change the look
 
 - **Colours of one saga's picture:** its `palette` in `data/sagas.yml`.
-- **Site colours and fonts:** the `:root { ... }` block at the top of `src/css/01-base.css`.
+- **Site colours and fonts:** the `:root { ... }` block at the top of `src/css/01-base.css` is the dark theme, and the `:root[data-theme="light"] { ... }` block below it is the light theme. After changing a colour run `npm run check:contrast`; it tells you if any text became too faint to read.
 - **The icons and pictures on the pages:** `scripts/art.js` (each drawing is a small function with comments).
 - **The tab icon and the link-preview picture:** the finished files are in `src/static/`. To change them, edit the title or colours in `scripts/make-images.js` (or replace `src/static/source/favicon-original.jpg`) and run `npm run images`. The steps are at the top of that script; it is optional and not needed to build the site.
-- **Behaviour:** `src/js/`. The files are numbered in the order they load.
+- **Behaviour:** `src/js/`. The files are numbered in the order they load (settings, backup, search, keyboard and controller, the "Up next" box and offline use each have their own file).
 
 ## Openings to skip
 
@@ -92,16 +94,37 @@ The site speaks English, Dutch, Filipino, French and Tamil. When you add a step 
 
 | Command | What it looks for |
 |---|---|
-| `npm run validate` | every episode watched exactly once, skips and rewatches paired, saga ranges without gaps, `site.yml` (address, date, last episode), bad field values, translation files (unknown keys, `{blanks}` or `<b>` tags that don't match English, translations of steps that no longer exist) |
-| `npm run check:dist` | broken links, missing files, links to ids that don't exist, each step on exactly one page, the language menu on every page, all five languages, and on every page the tab icon, link-preview tags, canonical address, hreflang links and the correction link |
-| `npm test` | opens every page of every language in a real browser, fails on JavaScript errors, clicks through the features and the language switch |
+| `npm run validate` | every episode watched exactly once, skips and rewatches paired, saga ranges without gaps, `site.yml` (address, date, last episode, episode sources), bad field values, translation files (unknown keys, `{blanks}` or `<b>` tags that don't match English, translations of steps that no longer exist) |
+| `npm run check:dist` | broken links, missing files, links to ids that don't exist, each step on exactly one page, the language menu on every page, all five languages, the printable page and 404 page, the offline helper, and on every page the tab icon, link-preview tags, canonical address, hreflang links and the correction link |
+| `npm test` | opens every page of every language in a real browser and fails on JavaScript errors; clicks through the features (settings, theme, search, keyboard, backup and share link, "Up next", print page, 404 page); tests offline use; scans every page for accessibility problems (all five languages, light and dark); tests the weekly episode check; checks text colours for contrast |
+| `npm run check:contrast` | only the colour check (it is part of `npm test` too) |
+| `npm run check` | `build` and `test` together |
 
 A `note:` line from `validate` is only a heads-up, not an error. The three Toriko crossover notes are expected.
+
+## The automatic helpers (GitHub Actions)
+
+Four small jobs live in `.github/workflows/`. You can see them under the **Actions** tab of the repository.
+
+| Job | When it runs | What it does |
+|---|---|---|
+| *Validate guide* | on every pull request, and before every publish | builds the guide and runs all the checks above |
+| *Publish the site* | every push to `main` | runs *Validate guide* first and **only if it passes** builds and publishes the site. If a check fails, the old site stays up and you get an email |
+| *Check for new episodes* | every Monday | opens the "Episode N aired" issue (see above) |
+| *Refresh ORDER.md* | when the guide data changes on `main` | rewrites `ORDER.md` and saves it as a bot commit |
+
+Things to know:
+
+- **After the bot saves ORDER.md, your computer is one commit behind.** Before your next change run `git pull` (once), then continue as usual.
+- **The *Issues* tab must be switched on** for the new-episode issues (repository Settings → General → Features → Issues). The weekly check needs nothing else, it uses the repository's built-in permission.
+- **GitHub switches off scheduled jobs in a repository with no activity for 60 days.** If the Monday check stops, open the Actions tab and press *Enable workflow* on *Check for new episodes* (any push also wakes it).
+- **Optional: make the checks required.** GitHub can refuse a change that has not passed *Validate guide*. In the repository: Settings → Branches → *Add branch ruleset* (or *Add classic branch protection rule*), name it, target branch `main`, tick *Require status checks to pass* and add the check called **`validate`** (it only shows up in the list after it has run once, which happens on your first pull request). Be aware of what this changes: you can then no longer push straight to `main`; every change goes in as a pull request on its own branch and is merged when the check is green. That is the safest way to work but a bit more steps, so skip it if you work alone. If you do switch it on and the bot cannot save `ORDER.md` any more, nothing breaks: the job shows a warning and `npm run build` on your computer rewrites `ORDER.md` anyway.
 
 ## If something looks wrong
 
 - **Page is blank or unstyled:** open the browser console (F12). Most problems show up there first.
-- **My progress disappeared:** progress is stored per browser and per folder/address. Opening the site from a different place starts fresh.
-- **Fonts look plain:** the fonts come from Google Fonts, so they need an internet connection. The site works without them (Tamil then uses your computer's own Tamil font).
-- **The English home page opens in another language:** the site remembers the language you picked last. Choose English in the globe menu to switch that off.
+- **My progress disappeared:** progress is stored per browser and per folder/address. Opening the site from a different place starts fresh. If you saved a backup file (Settings → Your progress), load it again. Clearing the browser's site data also clears progress, which is why the backup exists.
+- **Fonts look plain:** the fonts come from Google Fonts, so they need an internet connection the first time. After that the offline helper keeps them. The site works without them (Tamil then uses your computer's own Tamil font).
+- **I changed the guide but a visitor still sees the old page:** the offline helper always asks the web first and only falls back to its saved copy when there is no connection, so a normal reload shows the new version. After a publish it replaces its saved copy by itself.
+- **The English home page opens in another language:** on a first visit the site opens in your browser's language when the guide speaks it, and afterwards it remembers the language you picked. Choose English in the globe menu to switch that off.
 - **"missing file" from check:dist:** run `npm run build` again. `dist/` is always rebuilt from scratch.

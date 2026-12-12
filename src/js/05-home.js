@@ -65,22 +65,7 @@
   }
 
   // ---- "Where am I?"  (type the last episode you watched)
-  function locate(n) {
-    var steps = D.steps, i, s;
-    for (i = 0; i < steps.length; i++) {
-      s = steps[i];
-      if (s.kind === 'run' && n >= s.from && (s.to === 'present' || n <= s.to)) return { i: i, how: 'run' };
-    }
-    for (i = 0; i < steps.length; i++) {
-      s = steps[i];
-      if (s.kind === 'episodes' && s.eps && s.eps.indexOf(n) >= 0) return { i: i, how: 'ep' };
-    }
-    for (i = 0; i < steps.length; i++) {
-      s = steps[i];
-      if (s.kind === 'skip' && s.eps.indexOf(n) >= 0) return { i: i, how: 'skip' };
-    }
-    return null;
-  }
+  var locate = OPG.locate;
   function renderWhere(n) {
     var out = OPG.$('#whereOut');
     out.hidden = false;
@@ -138,13 +123,7 @@
       var b = e.target.closest && e.target.closest('[data-mark-before]');
       if (b) markBefore(parseInt(b.getAttribute('data-mark-before'), 10), parseInt(b.getAttribute('data-n'), 10));
     });
-    OPG.$('#resetBtn').addEventListener('click', function () {
-      if (window.confirm(OPG.t('chart_reset_confirm'))) {
-        OPG.state.done = {};
-        OPG.save();
-        OPG.emit('progress');
-      }
-    });
+    OPG.$('#resetBtn').addEventListener('click', function () { OPG.resetProgress(); });
 
     OPG.on('progress', function () { paintContinue(); paintRoute(); paintReveal(); });
     var t;

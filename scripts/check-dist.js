@@ -10,7 +10,8 @@
 //   - <html lang> and the data file match the language of the folder
 //   - the tab icons exist, and every page has its link-preview tags, canonical address, the absolute
 //     hreflang links for all languages, and a "Suggest a correction" link for that page
-// and the links hidden inside each language's assets/data*.js (the drawer's saga and warning links).
+// and the links hidden inside each language's assets/data*.js (the drawer's saga and warning links),
+// the shared emblems.js, the printable checklist (every step once), the 404 page and the offline helper (sw.js).
 // =========================================================================
 import fs from 'node:fs';
 import path from 'node:path';
@@ -36,7 +37,7 @@ const ids = {};
 for (const l of langs) {
   const folder = path.join(dist, dirOf(l.code));
   if (!fs.existsSync(folder)) { problems.push(`language folder dist/${dirOf(l.code)} is missing`); continue; }
-  for (const f of fs.readdirSync(folder).filter((n) => n.endsWith('.html')).sort()) {
+  for (const f of fs.readdirSync(folder).filter((n) => n.endsWith('.html') && n !== '404.html').sort()) {
     const key = `${dirOf(l.code)}${f}`;
     text[key] = fs.readFileSync(path.join(folder, f), 'utf8');
     ids[key] = new Set([...text[key].matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
@@ -122,6 +123,60 @@ for (const l of langs) {
   }
   for (const st of D.steps) if (seen[st.id] !== 1) problems.push(`${l.code}: step "${st.id}" appears ${seen[st.id] ?? 0} times (expected 1)`);
   stepCount = D.steps.length;
+
+  // share-link codes: three characters, all different
+  const codes = new Set();
+  for (const st of D.steps) {
+    if (!/^[A-Za-z0-9_-]{3}$/.test(st.c ?? '')) problems.push(`${dataOf(l.code)}: step "${st.id}" has a bad share code "${st.c}"`);
+    if (codes.has(st.c)) problems.push(`${dataOf(l.code)}: share code "${st.c}" is used twice`);
+    codes.add(st.c);
+  }
+  if (D.emblems) problems.push(`${dataOf(l.code)}: still carries the emblem drawings (they belong in assets/emblems.js)`);
+
+  // the printable checklist lists every step exactly once
+  const printHtml = text[`${dirOf(l.code)}print.html`] ?? '';
+  const printed = {};
+  for (const m of printHtml.matchAll(/<li[^>]*\sdata-step="([^"]+)"/g)) printed[m[1]] = (printed[m[1]] ?? 0) + 1;
+  for (const st of D.steps) if (printed[st.id] !== 1) problems.push(`${l.code}/print.html: step "${st.id}" appears ${printed[st.id] ?? 0} times (expected 1)`);
+  if (/\sid="run-/.test(printHtml)) problems.push(`${l.code}/print.html: must not reuse step ids (use data-step)`);
+}
+
+// the shared emblems
+const emblemFile = path.join(dist, 'assets', 'emblems.js');
+if (!fs.existsSync(emblemFile)) problems.push('assets/emblems.js is missing');
+else {
+  const src = fs.readFileSync(emblemFile, 'utf8');
+  const E = JSON.parse(src.slice(src.indexOf('{'), src.lastIndexOf('}') + 1));
+  if (Object.keys(E).length < 5) problems.push('assets/emblems.js has too few drawings');
+}
+
+// the 404 page: one file, absolute addresses (it is shown at any depth), a block per language
+const nf = path.join(dist, '404.html');
+if (!fs.existsSync(nf)) problems.push('404.html is missing');
+else {
+  const html = fs.readFileSync(nf, 'utf8');
+  for (const m of html.matchAll(/\s(?:href|src)="([^"]*)"/g)) {
+    checked++;
+    if (!m[1].startsWith(site.url)) { problems.push(`404.html: address "${m[1]}" must start with ${site.url} (the page is shown at any depth)`); continue; }
+    const target = m[1].slice(site.url.length);
+    if (!fs.existsSync(path.join(dist, target)) || !fs.statSync(path.join(dist, target)).isFile()) problems.push(`404.html: ${target} does not exist`);
+  }
+  for (const l of langs) {
+    if (!html.includes(`data-nf="${l.code}"`)) problems.push(`404.html: no text block for ${l.code}`);
+    if (!html.includes(`href="${site.url}${dirOf(l.code)}index.html"`)) problems.push(`404.html: no link back to the ${l.code} guide`);
+  }
+  if (!/<meta name="robots" content="noindex">/.test(html)) problems.push('404.html: should say noindex');
+}
+
+// the offline helper
+const swFile = path.join(dist, 'sw.js');
+if (!fs.existsSync(swFile)) problems.push('sw.js is missing');
+else {
+  const src = fs.readFileSync(swFile, 'utf8');
+  if (/__BUILD__|__CORE__/.test(src)) problems.push('sw.js still has unfilled blanks');
+  const core = JSON.parse(/var CORE = (\[[^\]]*\]);/.exec(src)?.[1] ?? '[]');
+  if (core.length < 8) problems.push(`sw.js keeps only ${core.length} core files`);
+  for (const f of core) if (!fs.existsSync(path.join(dist, f))) problems.push(`sw.js lists ${f}, which does not exist`);
 }
 
 if (problems.length) {

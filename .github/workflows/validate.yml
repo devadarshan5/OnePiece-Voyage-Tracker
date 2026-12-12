@@ -1,12 +1,14 @@
 name: Validate guide
 
-# Safety net for pushes and pull requests: build everything, then click through every page.
-# (Publishing is done by pages.yml.)
+# The safety net. It builds everything and clicks through every page in a real browser.
+# It runs in three situations:
+#   - on every pull request (so a broken change can be stopped before it is merged),
+#   - from the Publish workflow, BEFORE publishing (so a broken build can never go live),
+#   - by hand (Actions tab -> Validate guide -> Run workflow).
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -14,7 +16,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -26,5 +28,7 @@ jobs:
         run: npm run build
       - name: Install test browser
         run: npx playwright install --with-deps chromium
-      - name: Browser smoke test (all pages)
+      - name: Browser tests (all pages, new features, offline use, accessibility, weekly check)
         run: npm test
+      - name: Contrast check (both themes)
+        run: npm run check:contrast

@@ -1,6 +1,8 @@
 name: Publish the site
 
-# Every push to main builds the guide and publishes the result (the dist/ folder) on GitHub Pages.
+# Every push to main: first run ALL the checks (the Validate workflow), and only if they pass
+# build the guide again and publish the result (the dist/ folder) on GitHub Pages.
+# A broken build therefore never goes live; the old site simply stays up and you get an email.
 on:
   push:
     branches: [main]
@@ -16,7 +18,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check:
+    name: Checks
+    uses: ./.github/workflows/validate.yml
+
   publish:
+    needs: check
     runs-on: ubuntu-latest
     environment:
       name: github-pages

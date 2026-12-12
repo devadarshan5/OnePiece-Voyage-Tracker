@@ -15,10 +15,13 @@
     reveal: false,  // true = show every saga name (no fog)
     sound: false,
     lang: '',       // the language you picked last (empty = never picked)
+    theme: 'dark',  // 'dark', 'light' or 'auto' (follow the device)
+    motion: 'auto', // 'auto' (follow the device) or 'reduce'
     filters: { eps: true, movie: true, spec: true, cover: true, extra: true, optional: true, hideDone: false, spoilers: false }
   };
 
-  var reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  /** true when animation should be skipped: the device asks for it, or "Reduce motion" is on in Settings */
+  function reduced() { return document.documentElement.getAttribute('data-motion') === 'reduce'; }
 
   // ---- small DOM helpers
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -56,13 +59,15 @@
       if (typeof s.reveal === 'boolean') state.reveal = s.reveal;
       if (typeof s.sound === 'boolean') state.sound = s.sound;
       if (typeof s.lang === 'string') state.lang = s.lang;
+      if (s.theme === 'dark' || s.theme === 'light' || s.theme === 'auto') state.theme = s.theme;
+      if (s.motion === 'auto' || s.motion === 'reduce') state.motion = s.motion;
       if (s.filters) Object.keys(state.filters).forEach(function (k) {
         if (typeof s.filters[k] === 'boolean') state.filters[k] = s.filters[k];
       });
     } catch (e) { /* ignore */ }
   }
   function save() {
-    try { localStorage.setItem(KEY, JSON.stringify({ done: state.done, reveal: state.reveal, sound: state.sound, lang: state.lang, filters: state.filters })); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(KEY, JSON.stringify({ done: state.done, reveal: state.reveal, sound: state.sound, lang: state.lang, theme: state.theme, motion: state.motion, filters: state.filters })); } catch (e) { /* ignore */ }
   }
 
   // ---- a tiny event hub: OPG.on('progress', fn)  /  OPG.emit('progress')
@@ -94,7 +99,36 @@
     }
     return null;
   }
+  /** the next few steps that count and aren't ticked yet (in one saga, or in the whole guide) */
+  function nextSteps(sagaIdx, count) {
+    var out = [];
+    for (var i = 0; i < D.steps.length && out.length < count; i++) {
+      var s = D.steps[i];
+      if (!s.req || state.done[s.id]) continue;
+      if (sagaIdx != null && s.saga !== sagaIdx) continue;
+      out.push(s);
+    }
+    return out;
+  }
   function hrefOf(step) { return D.sagas[step.saga].file + '#' + step.id; }
+
+  /** Which step covers episode n?  { i: index in D.steps, how: 'run' | 'ep' | 'skip' } or null. */
+  function locate(n) {
+    var steps = D.steps, i, s;
+    for (i = 0; i < steps.length; i++) {
+      s = steps[i];
+      if (s.kind === 'run' && n >= s.from && (s.to === 'present' || n <= s.to)) return { i: i, how: 'run' };
+    }
+    for (i = 0; i < steps.length; i++) {
+      s = steps[i];
+      if (s.kind === 'episodes' && s.eps && s.eps.indexOf(n) >= 0) return { i: i, how: 'ep' };
+    }
+    for (i = 0; i < steps.length; i++) {
+      s = steps[i];
+      if (s.kind === 'skip' && s.eps.indexOf(n) >= 0) return { i: i, how: 'skip' };
+    }
+    return null;
+  }
 
   /** Fog rule: a saga is revealed if it is the first two, or you've ticked something in the one before it. */
   function highestStarted() {
@@ -121,11 +155,23 @@
     toastTimer = setTimeout(function () { el.classList.remove('is-on'); }, 3200);
   }
 
-  // ---- remembered language: opening the English home page takes you to the language you picked last
+  // ---- language on arrival: opening the English home page takes you to the language you picked last.
+  //      If you never picked one, we use your browser's language list (the first one we have wins).
+  //      Choosing English in the language menu counts as a pick, so it is never overridden.
+  function detectLang() {
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) {
+      var p = String(list[i] || '').toLowerCase().split('-')[0];
+      if (p === 'tl') p = 'fil'; // Tagalog browsers get the Filipino guide
+      if (p === 'en') return 'en';
+      for (var j = 0; j < D.langs.length; j++) if (D.langs[j].code === p) return p;
+    }
+    return 'en';
+  }
   load();
   (function () {
     if (LANG !== 'en' || document.body.getAttribute('data-page') !== 'home') return;
-    var want = state.lang;
+    var want = state.lang || detectLang();
     if (!want || want === 'en') return;
     for (var i = 0; i < D.langs.length; i++) {
       if (D.langs[i].code === want) { location.replace(D.langs[i].dir + 'index.html' + location.hash); return; }
@@ -145,9 +191,9 @@
   else setTimeout(boot, 0);
 
   window.OPG = {
-    data: D, lang: LANG, state: state, reduceMotion: reduceMotion,
+    data: D, lang: LANG, state: state, reduced: reduced, emblems: window.OPG_EMBLEMS || {},
     $: $, $$: $$, esc: esc, t: t, h: h, tn: tn, save: save, on: on, emit: emit, init: init,
-    stats: stats, nextStep: nextStep, hrefOf: hrefOf, stepIndex: stepIndex,
+    stats: stats, nextStep: nextStep, nextSteps: nextSteps, locate: locate, hrefOf: hrefOf, stepIndex: stepIndex,
     isRevealed: isRevealed, setDone: setDone, toast: toast
   };
 })();

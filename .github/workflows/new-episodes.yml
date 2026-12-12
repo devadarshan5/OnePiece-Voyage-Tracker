@@ -1,0 +1,36 @@
+name: Check for new episodes
+
+# Every Monday: has a new episode aired that the guide does not cover yet?
+# If so, a GitHub issue is opened ("Episode 1181 aired, update the guide?"). It only NOTIFIES you:
+# it never changes the guide. If the check cannot read the episode list at all, this run turns red
+# and GitHub emails you, so a broken check cannot stay quiet.
+# (GitHub switches scheduled workflows off after 60 days without any activity in the repository;
+#  if that happens, open this workflow in the Actions tab and press "Enable workflow".)
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Only look and report, do not open an issue'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+      - name: Look for new episodes
+        run: node scripts/check-new-episodes.js ${{ github.event.inputs.dry_run == 'true' && ' ' || '--issue' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

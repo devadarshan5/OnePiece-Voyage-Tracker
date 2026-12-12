@@ -12,7 +12,7 @@
   body { font-size: 18px; }
   .wrap, .topbar, .signature { padding-left: 16px; padding-right: 16px; }
   .strip { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
-  .tb-btn span.lbl { display: none; }
+  .tb-btn span.lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } /* hidden to the eye, still spoken */
   .tb-btn { padding: 6px 11px; }
   .top-actions { flex-wrap: nowrap; }
   .brand { font-size: 20px; }
@@ -30,12 +30,20 @@
 }
 
 /* =======================================================================
-   19. REDUCED MOTION - switch off the decorative movement
+   19. REDUCED MOTION - switch off ALL decorative movement
+   It applies when your device asks for less motion, or when you switch "Reduce motion" on in Settings
+   (the small script in <head> sets data-motion="reduce" on <html> in both cases).
+   The first block is the safety net for the moment before that script has run.
    ======================================================================= */
 @media (prefers-reduced-motion: reduce) {
-  .rise { animation: none; opacity: 1; transform: none; }
-  .grain, .ship, .compass .needle { animation: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .rise { opacity: 1; transform: none; }
   .compass .needle { transform: rotate(32deg); }
   .wipe { display: none; }
-  .meter > i, .spine i, .ship, .drawer { transition: none; }
 }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+html[data-motion="reduce"] .rise { opacity: 1; transform: none; }
+html[data-motion="reduce"] .compass .needle { transform: rotate(32deg); }
+html[data-motion="reduce"] .wipe { display: none; }

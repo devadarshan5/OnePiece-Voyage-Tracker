@@ -35,21 +35,12 @@
   };
   OPG.sound = Sound;
 
-  OPG.init(function () {
-    var btn = OPG.$('#soundToggle');
-    if (!btn) return;
-    function paint() {
-      btn.setAttribute('aria-pressed', String(OPG.state.sound));
-      btn.querySelector('.lbl').textContent = OPG.t(OPG.state.sound ? 'sound_on' : 'sound_off');
-    }
-    btn.addEventListener('click', function () {
-      OPG.state.sound = !OPG.state.sound;
-      OPG.save();
-      paint();
-      if (OPG.state.sound) Sound.chime();
-    });
-    paint();
-  });
+  // the on/off switch lives in the Settings drawer (09-settings.js); it calls this
+  OPG.setSound = function (on) {
+    OPG.state.sound = !!on;
+    OPG.save();
+    if (OPG.state.sound) Sound.chime();
+  };
 })();
 
 /* =======================================================================
@@ -79,7 +70,7 @@
 
       e.preventDefault();
       OPG.sound.whoosh();
-      if (!wipe || OPG.reduceMotion) { location.href = a.href; return; }
+      if (!wipe || OPG.reduced()) { location.href = a.href; return; }
       wipe.classList.add('is-leaving');
       setTimeout(function () { location.href = a.href; }, 480);
     });

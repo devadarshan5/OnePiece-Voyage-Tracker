@@ -53,7 +53,13 @@ sagas.forEach((s, i) => {
   if (!Number.isInteger(site.last_episode) || site.last_episode < lastFinished) err(`${at}: last_episode must be a whole number of at least ${lastFinished} (the last episode of the finished sagas)`);
   if (!['airing', 'break'].includes(site.airing)) err(`${at}: airing must be "airing" or "break"`);
   if (site.airing === 'break' && !(Number.isInteger(site.resume_year) && site.resume_year >= 2020 && site.resume_year <= 2100)) err(`${at}: airing is "break", so resume_year must be a year like 2027`);
+  // every version should have a line in CHANGELOG.md (a heads-up only, so a forgotten line never blocks a publish)
+  try {
+    const log = fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8');
+    if (site.version && !new RegExp(`^## ${site.version.replace(/\./g, '\\.')}\\b`, 'm').test(log)) note(`CHANGELOG.md has no "## ${site.version}" heading yet (add a few lines about what changed)`);
+  } catch { note('CHANGELOG.md is missing'); }
   if (site.data_updated && Date.parse(site.data_updated) > Date.now() + 36 * 3600 * 1000) note(`${at}: data_updated is in the future`);
+  if (site.episode_sources !== undefined && !(Array.isArray(site.episode_sources) && site.episode_sources.length && site.episode_sources.every((u) => /^https:\/\/\S+$/.test(u)))) err(`${at}: episode_sources must be a list of https addresses (the pages with the episode lists)`);
 }
 
 // ---- per-entry checks ------------------------------------------------------
@@ -211,7 +217,7 @@ const coverage = [];
 
   // keys that the code asks for must exist in en.yml
   const sources = [
-    path.join(ROOT, 'scripts', 'render.js'), path.join(ROOT, 'scripts', 'i18n.js'),
+    path.join(ROOT, 'scripts', 'render.js'), path.join(ROOT, 'scripts', 'render-extra.js'), path.join(ROOT, 'scripts', 'i18n.js'),
     ...fs.readdirSync(path.join(ROOT, 'src', 'js')).filter((f) => f.endsWith('.js')).map((f) => path.join(ROOT, 'src', 'js', f)),
   ];
   const usedLiterals = new Set(); // every quoted word in the code (to spot keys nobody uses)

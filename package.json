@@ -1,7 +1,8 @@
 {
   "name": "onepiece-guide",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "A first-watch One Piece guide: one page per saga, built from a few data files.",
   "scripts": {
@@ -9,15 +10,19 @@
     "build:readme": "node scripts/build-readme.js",
     "build:site": "node scripts/build-site.js",
     "check:dist": "node scripts/check-dist.js",
+    "check:contrast": "node scripts/check-contrast.js",
+    "check:episodes": "node scripts/check-new-episodes.js",
     "build": "npm run validate && npm run build:readme && npm run build:site && npm run check:dist",
-    "test": "node tests/smoke.cjs",
+    "test": "node tests/smoke.cjs && node tests/features.cjs && node tests/offline.cjs && node tests/a11y.cjs && node tests/check-new-episodes.test.mjs && node scripts/check-contrast.js",
     "check": "npm run build && npm test",
     "images": "node scripts/make-images.js"
   },
   "dependencies": {
+    "esbuild": "^0.25.5",
     "js-yaml": "^4.1.0"
   },
   "devDependencies": {
+    "axe-core": "^4.10.2",
     "playwright": "^1.50.0"
   }
 }

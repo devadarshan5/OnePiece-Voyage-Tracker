@@ -46,6 +46,19 @@ export function loadData() {
   return { order: read('order.yml'), openings: read('openings.yml'), sagas: read('sagas.yml') };
 }
 
+/**
+ * The short code of a step, used inside "share my progress" links (#progress=...).
+ * 3 letters taken from a fingerprint of the step's id: it stays the same as long as the id stays the same,
+ * so a link made today still works after the guide is updated. validate.js makes sure no two steps share a code.
+ */
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+export function stepCode(id) {
+  let h = 0x811c9dc5; // FNV-1a
+  for (let i = 0; i < id.length; i++) { h ^= id.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const v = (h ^ (h >>> 18)) & 0x3ffff; // 18 bits = 3 letters
+  return B64[(v >> 12) & 63] + B64[(v >> 6) & 63] + B64[v & 63];
+}
+
 /** data/site.yml (address, repository, last episode, ...) plus the version number from package.json. */
 export function loadSite() {
   const site = yaml.load(fs.readFileSync(path.join(ROOT, 'data', 'site.yml'), 'utf8')) ?? {};

@@ -52,11 +52,10 @@
     fill.style.height = Math.max(0, top + 10) + 'px';
   }
 
-  // ---- 3. jump to a step from a link (#run-9-18) and highlight it
-  function focusHash() {
-    var id = decodeURIComponent(location.hash.slice(1));
+  // ---- 3. jump to a step (from a link like #run-9-18, from search, or from the keyboard) and highlight it
+  function focusStep(id) {
     var el = id && document.getElementById(id);
-    if (!el || !el.classList.contains('step')) return;
+    if (!el || !el.classList.contains('step')) return false;
     if (el.hidden) { // a filter is hiding it: switch the filters back on
       ['eps', 'movie', 'spec', 'cover', 'extra', 'optional'].forEach(function (k) { OPG.state.filters[k] = true; });
       OPG.state.filters.hideDone = false;
@@ -66,9 +65,16 @@
     var g = el.closest('details.group');
     if (g) g.open = true;
     el.classList.add('is-target');
-    el.scrollIntoView({ behavior: OPG.reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    el.scrollIntoView({ behavior: OPG.reduced() ? 'auto' : 'smooth', block: 'center' });
     setTimeout(function () { el.classList.remove('is-target'); }, 4500);
+    OPG.emit('focusstep', id);
+    return true;
   }
+  function focusHash() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id && id.indexOf('progress=') !== 0) focusStep(id);
+  }
+  OPG.focusStep = function (id) { return wrap ? focusStep(id) : false; };
 
   OPG.init(function () {
     wrap = OPG.$('#voyageWrap');
@@ -103,7 +109,7 @@
       var next = OPG.nextStep(sagaIdx);
       if (!next) { OPG.toast(OPG.t('jump_done')); return; }
       var el = anchorFor(document.getElementById(next.id));
-      if (el) el.scrollIntoView({ behavior: OPG.reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      if (el) el.scrollIntoView({ behavior: OPG.reduced() ? 'auto' : 'smooth', block: 'center' });
     });
 
     OPG.on('progress', function () { if (OPG.state.filters.hideDone) applyFilters(); else placeShip(); });

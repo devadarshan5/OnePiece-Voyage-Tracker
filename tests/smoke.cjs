@@ -18,6 +18,9 @@ const DIST = path.resolve(__dirname, '..', 'dist');
 const LANGS = require('js-yaml').load(fs.readFileSync(path.resolve(__dirname, '..', 'data', 'languages.yml'), 'utf8'));
 const dirOf = (code) => (code === 'en' ? '' : `${code}/`);
 const url = (f) => pathToFileURL(path.join(DIST, f)).href;
+// an interface text straight from the language files (English fills any gap), for texts the page scripts do not carry
+const LANG_FILES = Object.fromEntries(LANGS.map((l) => [l.code, require('js-yaml').load(fs.readFileSync(path.resolve(__dirname, '..', 'data', 'lang', `${l.code}.yml`), 'utf8')).ui ?? {}]));
+const uiText = (code, key) => LANG_FILES[code][key] ?? LANG_FILES.en[key];
 
 const failures = [];
 let checks = 0;
@@ -30,7 +33,7 @@ function expect(name, cond, detail) {
   if (!fs.existsSync(path.join(DIST, 'index.html'))) { console.error('dist/ not found. Run npm run build first.'); process.exit(1); }
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
   const only = (process.env.PAGES || '').split(',').map((s) => s.trim()).filter(Boolean);
-  const pages = LANGS.flatMap((l) => fs.readdirSync(path.join(DIST, dirOf(l.code))).filter((f) => f.endsWith('.html')).sort().map((f) => `${dirOf(l.code)}${f}`))
+  const pages = LANGS.flatMap((l) => fs.readdirSync(path.join(DIST, dirOf(l.code))).filter((f) => f.endsWith('.html') && f !== '404.html').sort().map((f) => `${dirOf(l.code)}${f}`))
     .filter((f) => !only.length || only.includes(f));
 
   // ---------------------------------------------------------------- 1. every page loads cleanly
@@ -249,7 +252,7 @@ function expect(name, cond, detail) {
         const meta = await page.innerText('.sig-meta');
         expect(`${where}: footer shows version ${version} and episode ${site.last_episode}`, meta.includes(version) && meta.includes(String(site.last_episode)), meta);
         expect(`${where}: footer shows the update year`, meta.includes(site.data_updated.slice(0, 4)), meta);
-        expect(`${where}: footer has the translated correction link`, (await page.innerText('.fix-link')) === D.ui.suggest_fix.replace(/ ([:;?!»%])/g, '\u00a0$1'));
+        expect(`${where}: footer has the translated correction link`, (await page.innerText('.fix-link')) === uiText(l.code, 'suggest_fix').replace(/ ([:;?!»%])/g, '\u00a0$1'));
         const q = new URL(await page.getAttribute('.fix-link', 'href'));
         expect(`${where}: correction link opens a new issue in the repository`, `${q.origin}${q.pathname}` === `${site.repo}/issues/new`);
         expect(`${where}: correction link names the page and the language`, q.searchParams.get('body').includes(abs) && q.searchParams.get('body').includes(`(${l.code})`) && q.searchParams.get('title').includes(`(${l.code})`));
@@ -258,7 +261,7 @@ function expect(name, cond, detail) {
       await page.goto(url(`${dirOf(l.code)}elbaph.html`));
       await page.waitForTimeout(250);
       const D = await page.evaluate(() => window.OPG_DATA);
-      const want = D.ui[site.airing === 'break' ? 'airing_break' : 'airing_on'].replace('{last}', site.last_episode).replace('{year}', site.resume_year).replace(/ ([:;?!»%])/g, '\u00a0$1');
+      const want = uiText(l.code, site.airing === 'break' ? 'airing_break' : 'airing_on').replace('{last}', site.last_episode).replace('{year}', site.resume_year).replace(/ ([:;?!»%])/g, '\u00a0$1');
       const got = (await page.innerText('.airing')).replace(/\s/g, ' ');
       expect(`${l.code}: Elbaph page says how far the episodes have aired`, got === want.replace(/\s/g, ' ') && got.includes(String(site.last_episode)), got);
     }

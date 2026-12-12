@@ -4,7 +4,7 @@
 .drawer-scrim { position: fixed; inset: 0; z-index: 40; background: rgba(2, 8, 14, .6); backdrop-filter: blur(2px); }
 .drawer {
   position: fixed; top: 0; right: 0; bottom: 0; z-index: 41; width: min(420px, 100%);
-  background: linear-gradient(180deg, #0e2740, #081826); border-left: 1px solid rgba(244, 200, 96, .3);
+  background: var(--drawer-bg); border-left: 1px solid rgba(var(--accent-rgb), .3);
   box-shadow: -20px 0 50px rgba(0, 0, 0, .5); display: flex; flex-direction: column;
   transform: translateX(104%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); visibility: hidden;
 }
@@ -12,19 +12,19 @@
 .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 16px 0; }
 .tabs { display: flex; gap: 6px; }
 .tab { font-family: var(--font-head); font-size: 22px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); padding: 4px 12px; cursor: pointer; }
-.tab[aria-selected="true"] { color: var(--brass-hi); border-bottom-color: var(--brass-hi); }
-.drawer-close { background: none; border: 1px solid var(--line); color: var(--parch); width: 36px; height: 36px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
-.drawer-close:hover { border-color: var(--brass-hi); color: var(--brass-hi); }
+.tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+.drawer-close { background: none; border: 1px solid var(--line); color: var(--text); width: 36px; height: 36px; border-radius: 50%; font-size: 22px; line-height: 1; cursor: pointer; }
+.drawer-close:hover { border-color: var(--accent); color: var(--accent); }
 .drawer-body { overflow-y: auto; padding: 14px 16px 28px; flex: 1; }
 .drawer-intro { color: var(--muted); font-size: 17px; margin-bottom: 12px; }
 
 .dr-saga {
-  display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px; text-decoration: none; color: var(--parch);
-  background: rgba(243, 231, 200, .045); border: 1px solid var(--line); transition: border-color .2s, background .2s;
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; margin-bottom: 8px; border-radius: 8px; text-decoration: none; color: var(--text);
+  background: rgba(var(--fg-rgb), .045); border: 1px solid var(--line); transition: border-color .2s, background .2s;
 }
-.dr-saga:hover { border-color: rgba(244, 200, 96, .55); background: rgba(244, 200, 96, .07); }
-.dr-saga.is-current { border-color: var(--brass-hi); }
-.dr-saga .emblem { width: 28px; height: 28px; color: var(--brass-hi); flex-shrink: 0; }
+.dr-saga:hover { border-color: rgba(var(--accent-rgb), .55); background: rgba(var(--accent-rgb), .07); }
+.dr-saga.is-current { border-color: var(--accent); }
+.dr-saga .emblem { width: 28px; height: 28px; color: var(--accent); flex-shrink: 0; }
 .dr-saga .dr-name { font-family: var(--font-head); font-size: 21px; line-height: 1.1; }
 .dr-saga .dr-range { font-size: 15px; color: var(--muted); }
 .dr-saga .dr-main { flex: 1; min-width: 0; }
@@ -32,13 +32,13 @@
 .dr-saga.fogged { opacity: .6; cursor: not-allowed; }
 .dr-saga.fogged .emblem { visibility: hidden; }
 
-.dr-warn { padding: 12px 14px; margin-bottom: 10px; border-radius: 8px; background: rgba(226, 87, 76, .08); border: 1px dashed rgba(244, 200, 96, .4); }
+.dr-warn { padding: 12px 14px; margin-bottom: 10px; border-radius: 8px; background: rgba(226, 87, 76, .08); border: 1px dashed rgba(var(--accent-rgb), .4); }
 .dr-warn.sev-major { border-color: rgba(226, 87, 76, .75); }
 .dr-warn h3 { font-size: 22px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .dr-warn p { font-size: 17px; color: var(--muted); margin-top: 3px; }
 .dr-warn .go { display: inline-block; margin-top: 6px; font-size: 17px; }
 .sev { font-family: var(--font-body); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 0 9px; border-radius: 999px; border: 1px solid currentColor; }
-.sev-minor { color: var(--brass-hi); } .sev-moderate { color: #ff9a6a; } .sev-major { color: #ff6b66; }
+.sev-minor { color: var(--accent); } .sev-moderate { color: var(--sev-moderate); } .sev-major { color: var(--sev-major); }
 
 /* =======================================================================
    6. PAGE WIPE - a wave of sea covers the screen between pages
@@ -59,11 +59,11 @@
    ======================================================================= */
 .toast {
   position: fixed; left: 50%; bottom: 26px; z-index: 60; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
-  max-width: min(92vw, 460px); background: var(--parch); color: var(--ink); border-radius: 8px; padding: 10px 16px; font-size: 17px;
+  max-width: min(92vw, 460px); background: var(--toast-bg); color: var(--toast-fg); border-radius: 8px; padding: 10px 16px; font-size: 17px;
   box-shadow: 0 12px 34px rgba(0, 0, 0, .45); transition: opacity .25s, transform .25s;
 }
 .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
 
 /* progress meter (used on the chart, the drawer and the saga pages) */
-.meter { height: 7px; border-radius: 99px; background: rgba(243, 231, 200, .14); overflow: hidden; }
-.meter > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brass-hi), var(--coral)); transition: width .4s; }
+.meter { height: 7px; border-radius: 99px; background: rgba(var(--fg-rgb), .14); overflow: hidden; }
+.meter > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--coral)); transition: width .4s; }

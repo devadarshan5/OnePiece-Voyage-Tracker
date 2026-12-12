@@ -11,7 +11,7 @@ repo: "https://github.com/devadarshan5/OnePiece-Voyage-Tracker"
 # ---- update these three lines when you refresh the guide (docs/UPDATING.md has the steps) ----
 
 # The day you last checked / changed the guide. Shown in the footer. Format: YYYY-MM-DD
-data_updated: "2026-12-10"
+data_updated: "2026-12-12"
 
 # The newest episode that has been released so far. Shown in the footer and on the last saga's page.
 last_episode: 1180
@@ -21,3 +21,11 @@ last_episode: 1180
 #   break    the studio is on a break. Also set `resume_year` (shown as "expected to start in <year>")
 airing: break
 resume_year: 2027
+
+# ---- the weekly new-episode check (.github/workflows/new-episodes.yml) ----
+# Pages with the list of episodes and their air dates. The newest one that has aired is compared with `last_episode`
+# above, and you get a GitHub issue when it is ahead. A page that does not exist yet is skipped without fuss;
+# the check only fails when NONE of them can be read. When Wikipedia starts a new season page, add it here.
+episode_sources:
+  - "https://en.wikipedia.org/wiki/One_Piece_season_22"
+  - "https://en.wikipedia.org/wiki/One_Piece_season_23"

@@ -12,10 +12,10 @@
     D.sagas.forEach(function (s, i) {
       var range = OPG.t('episodes_range', { range: s.range });
       html += '<a class="dr-saga' + (s.id === here ? ' is-current' : '') + '" href="' + s.file + '" data-saga-idx="' + i + '">' +
-        (D.emblems[s.motif] || '') +
+        (OPG.emblems[s.motif] || '') +
         '<span class="dr-main"><span class="dr-name" data-fog-label data-real="' + OPG.esc(s.name) + '">' + OPG.esc(s.name) + '</span><br>' +
         '<span class="dr-range" data-fog-label data-real="' + OPG.esc(range) + '">' + OPG.esc(range) + '</span>' +
-        '<span class="meter" data-saga-progress="' + i + '"><i></i></span></span></a>';
+        '<span class="meter" aria-hidden="true" data-saga-progress="' + i + '"><i></i></span></span></a>';
     });
     OPG.$('[data-panel="chart"]', drawer).innerHTML = html;
   }
@@ -35,7 +35,11 @@
   }
 
   function selectTab(name) {
-    OPG.$$('.tab', drawer).forEach(function (t) { t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === name)); });
+    OPG.$$('.tab', drawer).forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', String(on));
+      t.setAttribute('tabindex', on ? '0' : '-1'); // only the chosen tab is a Tab stop; arrow keys move between tabs
+    });
     OPG.$$('.drawer-body', drawer).forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== name; });
   }
   function open(tab) {
@@ -48,6 +52,7 @@
     OPG.emit('progress'); // refresh meters + fog inside the drawer
   }
   function close() {
+    if (!drawer.classList.contains('is-open')) return; // nothing to close: don't move the focus
     drawer.classList.remove('is-open');
     drawer.setAttribute('aria-hidden', 'true');
     scrim.hidden = true;
@@ -71,5 +76,16 @@
       if (t) selectTab(t.getAttribute('data-tab'));
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && drawer.classList.contains('is-open')) close(); });
+    // arrow keys, Home and End move between the tabs (the usual way tabs work for keyboard and screen-reader users)
+    var tablist = OPG.$('.tabs', drawer);
+    if (tablist) tablist.addEventListener('keydown', function (e) {
+      var tabs = OPG.$$('.tab', tablist), i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var to = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i + tabs.length - 1) % tabs.length : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+      if (to < 0) return;
+      e.preventDefault();
+      selectTab(tabs[to].getAttribute('data-tab'));
+      tabs[to].focus();
+    });
   });
 })();
