@@ -165,7 +165,7 @@ body::before {
 .panel h2 { font-size: 28px; margin-bottom: 8px; }
 
 .signature p { margin: 0; }
-.signature .sig-meta { margin-top: 10px; font-size: 14px; }
-.signature .sig-meta a { color: var(--accent); text-underline-offset: 3px; margin-left: 10px; white-space: nowrap; }
+.signature .sig-meta { margin-top: 10px; font-size: 14px; overflow-wrap: anywhere; }
+.signature .sig-meta a { color: var(--accent); text-underline-offset: 3px; margin-left: 10px; display: inline-block; }
 .signature .sig-meta a:hover { color: var(--accent); }
 .signature { position: relative; z-index: 2; max-width: 980px; margin: 56px auto 0; padding: 0 22px 48px; text-align: center; font-size: 15px; color: var(--faint); }
