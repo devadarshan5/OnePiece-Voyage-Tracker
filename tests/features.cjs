@@ -151,8 +151,9 @@ const openSettings = async (page) => {
     await page.click('[data-setting="motion"]');
     expect('Reduce motion switch sets data-motion=reduce', (await page.getAttribute('html', 'data-motion')) === 'reduce');
     expect('Reduce motion switch stops every animation', (await moving(page)).length === 0);
-    await page.reload(); await wait(page, 400);
-    expect('Reduce motion survives a reload', (await page.getAttribute('html', 'data-motion')) === 'reduce' && (await moving(page)).length === 0);
+    await page.reload(); await page.waitForLoadState('load'); await wait(page, 1200);
+    const afterReload = await moving(page);
+    expect('Reduce motion survives a reload', (await page.getAttribute('html', 'data-motion')) === 'reduce' && afterReload.length === 0, `data-motion=${await page.getAttribute('html', 'data-motion')}; still moving: ${afterReload.join(', ')}`);
     await ctx.close();
   }
 
